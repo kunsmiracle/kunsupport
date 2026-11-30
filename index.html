@@ -423,6 +423,9 @@
     border:1px solid var(--panel-line);
     box-shadow:0 18px 40px rgba(0,0,0,0.45);
   }
+  /* ---------- 时差 cover art (below release date) ---------- */
+  .jisa-art{ position:relative; z-index:1; width:100%; max-width:280px; margin:22px auto 0; }
+  .jisa-art img{ display:block; width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:2px; border:1px solid var(--panel-line); box-shadow:0 18px 40px rgba(0,0,0,0.45); }
   /* ---------- 时差 slideshow ---------- */
   .cover-slides{ position:relative; width:100%; aspect-ratio:4/5; overflow:hidden; border-radius:2px; border:1px solid var(--panel-line); box-shadow:0 18px 40px rgba(0,0,0,0.45); background:#120c0b; }
   .cover-slides img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; opacity:0; transition:opacity 1.2s ease; }
@@ -1122,6 +1125,10 @@
     </div>
 
     <div class="release-line"><span data-i18n="releasing">Releasing</span> <strong>July 4, 6PM (CST)</strong></div>
+
+    <div class="jisa-art" id="jisaArt" style="display:none;">
+      <img src="jisa/jisa-cover.jpg" alt="时差 cover art" loading="lazy">
+    </div>
 
     <div class="yt-embed-wrap" id="ytEmbedFeelLove" style="display:none; margin-top:24px; width:100%; max-width:560px;">
       <div style="position:relative; width:100%; padding-bottom:56.25%; height:0; overflow:hidden;">
@@ -2397,7 +2404,7 @@
       var hero=document.querySelector('.hero'); if(!hero) return;
       if(!hero.querySelector('.hero-center')){
         var center=document.createElement('div'); center.className='hero-center';
-        var sels=['.hero-eyebrow','.cover-wrap','.hero-title','.hero-sub','.release-done','.countdown','.release-line','.yt-embed-wrap'];
+        var sels=['.hero-eyebrow','.cover-wrap','.hero-title','.hero-sub','.release-done','.countdown','.release-line','.jisa-art','.yt-embed-wrap'];
         sels.forEach(function(s){ var el=hero.querySelector(':scope > '+s); if(el) center.appendChild(el); });
         hero.appendChild(center);
       }
@@ -2446,6 +2453,7 @@ var slidesJ=document.getElementById('coverSlidesJisa');
 var cardJ=document.getElementById('streamCardJisa');
 if(slidesJ) slidesJ.style.display='none';
 if(cardJ) cardJ.style.display='none';
+var artJ=document.getElementById('jisaArt'); if(artJ) artJ.style.display='none';
 if(window.__jisaSlides) window.__jisaSlides(false);
 if(view==='jisa'){
 if(vid){ vid.style.display='none'; }
@@ -2461,6 +2469,7 @@ if(done){ done.style.display='block'; }
 if(music){ music.style.display=''; }
 if(cardN) cardN.style.display='none'; if(cardF) cardF.style.display='none'; if(cardT) cardT.style.display='none'; if(cardFN) cardFN.style.display='none'; if(ytEmbed) ytEmbed.style.display='none';
 if(cardJ) cardJ.style.display='';
+if(artJ) artJ.style.display='block';
 } else if(view==='nayike'){
 if(vid && vid.getAttribute('src')!=='cover.mp4'){ vid.setAttribute('src','cover.mp4'); vid.load&&vid.load(); playVid(vid); }
 if(vid){ vid.style.display='block'; vid.style.objectPosition='center'; }
