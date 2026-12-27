@@ -1245,7 +1245,25 @@
   body.ka-blue .sidebar-nav{background:rgba(14,30,52,.86);}
   body.ka-blue .ka-menu-btn .ka-skin{background-color:rgba(24,54,92,.86);box-shadow:0 6px 20px rgba(16,40,72,.4);}
   @media (prefers-reduced-motion:reduce){ .ka-blue-bg .drift{animation:none;} body.ka-blue .ka-blue-veil{display:none;} }
+  /* ===== Magazine and Social media pages: a clear night full of stars ===== */
+  .ka-night-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 96% 12%,rgba(62,98,134,.5),transparent 100%),linear-gradient(180deg,#060d18 0%,#0a1728 26%,#102740 50%,#1a3b57 72%,#2f556f 90%,#4a6b80 100%);opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s;}
+  body.ka-night .ka-night-bg{opacity:1;visibility:visible;transition:opacity .8s;}
+  .ka-night-bg canvas{position:absolute;inset:0;width:100%;height:100%;}
+  .ka-night-bg .ka-gz{filter:grayscale(.75) brightness(.95);animation:kaDrift 70s ease-in-out infinite alternate;}
+  body:not(.ka-night) .ka-night-bg *{animation:none;}
+  .ka-night-bg .n1{width:max(110vw,620px);height:max(20vw,150px);left:-30%;top:52%;opacity:.3;} .ka-night-bg .n2{width:max(90vw,560px);height:max(24vw,170px);right:-18%;top:34%;opacity:.2;animation-duration:90s;animation-direction:alternate-reverse;}
+  .ka-tw-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 7px 1px rgba(190,215,255,.75);animation:kaTwinkle var(--t) var(--w) ease-in-out infinite;}
+  @keyframes kaTwinkle{0%,100%{opacity:.95;}50%{opacity:.25;}}
+  body.ka-night .content-panel .card{background:rgba(9,18,32,.74);border-color:rgba(150,185,215,.24);border-radius:4px;}
+  body.ka-night .content-panel .link-item,body.ka-night .content-panel .section-head{border-bottom-color:rgba(150,185,215,.2);}
+  body.ka-night .content-panel .ka-chips button{background:rgba(9,18,32,.72);border-color:rgba(150,185,215,.4);color:#e8eef5;}
+  body.ka-night .content-panel .ka-chips button:hover{border-color:#e8c074;color:#e8c074;}
+  body.ka-night .content-panel .ka-note{color:#b3c1d0;}
+  body.ka-night .sidebar-nav{background:rgba(7,15,27,.82);}
+  body.ka-night > footer{color:#dbe6f0 !important;border-top-color:rgba(190,215,235,.28) !important;}
+  @media (prefers-reduced-motion:reduce){ .ka-night-bg .ka-gz,.ka-tw-star{animation:none;} }
 </style>
+
 
 
 
@@ -1254,6 +1272,7 @@
 <body class="home ka-sun">
 
 <div class="ka-bg" aria-hidden="true"><div class="ka-gz g1 c1"></div><div class="ka-gz g2 c2"></div><div class="ka-gz g3 c3"></div><div class="ka-gz g1 c4"></div></div>
+<div class="ka-night-bg" aria-hidden="true"><canvas></canvas><div class="ka-gz g3 n1"></div><div class="ka-gz g1 n2"></div></div>
 <div class="ka-blue-bg" aria-hidden="true"><div class="ka-gz g1 drift d1"></div><div class="ka-gz g2 drift d2"></div><div class="ka-gz g3 drift d3"></div></div>
 <div class="ka-blue-veil" aria-hidden="true"><div class="ka-gz g4 pl up"></div><div class="ka-gz g5 pr up"></div><div class="ka-gz g5 pl dn"></div><div class="ka-gz g4 pr dn"></div></div>
 
@@ -1791,6 +1810,7 @@
         <div class="social-group-title">Magic</div>
         <div class="ka-gal" data-dir="photos/magic"></div>
         <div class="ka-vids">
+          <figure class="ka-vid" data-yt="sgmH5aph5qs"><iframe src="https://www.youtube.com/embed/sgmH5aph5qs" title="아이돌 최초! 스트리트 매직 도전! | WayV KUN" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>아이돌 최초! 스트리트 매직 도전! | WayV KUN</figcaption></figure>
           <figure class="ka-vid" data-yt="9y_lkzzdfa4"><iframe src="https://www.youtube.com/embed/9y_lkzzdfa4" title="[더매직스타 TOP7 결정전] 콜라보레이션 미션 패트릭 쿤 X NCT 쿤  #더매직스타" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[더매직스타 TOP7 결정전] 콜라보레이션 미션 패트릭 쿤 X NCT 쿤  #더매직스타</figcaption></figure>
           <figure class="ka-vid" data-yt="LrS8ONIIC_k"><iframe src="https://www.youtube.com/embed/LrS8ONIIC_k" title="[주간아 미방] ✨쿤 매직쇼에 오신 걸 환영합니다✨ 제작진들과 MC들을 깜짝 놀라게 한 쿤의 카드마술🃏 l EP.595" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[주간아 미방] ✨쿤 매직쇼에 오신 걸 환영합니다✨ 제작진들과 MC들을 깜짝 놀라게 한 쿤의 카드마술🃏 l EP.595</figcaption></figure>
           <figure class="ka-vid" data-yt="wkxSg_CzNOU"><iframe src="https://www.youtube.com/embed/wkxSg_CzNOU" title="WayV &quot;매직치엔 쿤&quot; #순간뽀짝세상에이런아이돌이" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>WayV &quot;매직치엔 쿤&quot; #순간뽀짝세상에이런아이돌이</figcaption></figure>
@@ -3513,9 +3533,26 @@ window.addEventListener('message', function(ev){
   document.body.appendChild(menuBtn);
   var songBack=document.createElement('button'); songBack.type='button'; songBack.className='ka-back ka-song-back'; songBack.innerHTML='← <span data-i18n="menuHome"></span>';
   songBack.addEventListener('click',function(){ document.getElementById('menuHomeBtn').click(); }); document.body.appendChild(songBack);
+  // stars: drawn once per window size, with a few bright ones that twinkle
+  var sky=document.querySelector('.ka-night-bg'), starSize='';
+  function stars(){
+    var w=innerWidth, h=innerHeight, key=w+'x'+Math.round(h/140); if(key===starSize) return; starSize=key;
+    var c=sky.querySelector('canvas'), k=Math.min(devicePixelRatio||1,2), g=c.getContext('2d'), sd=11;
+    function rnd(){ sd=(sd*16807)%2147483647; return sd/2147483647; }
+    c.width=w*k; c.height=innerHeight*k; g.scale(k,k);
+    var tint=['255,255,255','205,222,255','255,236,212'], n=Math.round(Math.min(w*h/720,1700));
+    for(var i=0;i<n;i++){
+      var x=rnd()*w, y=Math.pow(rnd(),1.12)*h, m=Math.pow(rnd(),7), r=.35+m*1.25, a=(.28+rnd()*.5+m*.4)*(1-.55*y/h);
+      if(i%9===0){ x=w*(.52+(rnd()-.5)*.16); y=h*(.38+(rnd()-.5)*.3); } // a loose cluster
+      g.fillStyle='rgba('+tint[rnd()*3|0]+','+Math.min(a,1)+')'; g.beginPath(); g.arc(x,y,r,0,6.3); g.fill();
+    }
+    sky.querySelectorAll('.ka-tw-star').forEach(function(e){ e.remove(); });
+    for(i=0;i<16;i++){ var s=document.createElement('i'); s.className='ka-tw-star'; s.style.cssText='left:'+(rnd()*98).toFixed(1)+'%;top:'+(rnd()*70).toFixed(1)+'%;--t:'+(3+rnd()*4).toFixed(1)+'s;--w:-'+(rnd()*6).toFixed(1)+'s;scale:'+(.6+rnd()*.7).toFixed(2); sky.appendChild(s); }
+  }
+  window.addEventListener('resize',function(){ if(document.body.classList.contains('ka-night')) stars(); });
   // sunset on the home page, black once a bubble opens a page or a song
-  document.querySelectorAll('.nav-link,.nav-sub-link').forEach(function(b){ b.addEventListener('click',function(){ document.body.classList.remove('ka-sun'); document.body.classList.remove('ka-blue'); if(/^kun-(cloud|profile|music|behind)$/.test(b.dataset.section)){ void document.body.offsetWidth; document.body.classList.add('ka-blue'); } }); });
-  document.getElementById('menuHomeBtn').addEventListener('click',function(){ document.body.classList.add('ka-sun'); document.body.classList.remove('ka-blue'); });
+  document.querySelectorAll('.nav-link,.nav-sub-link').forEach(function(b){ b.addEventListener('click',function(){ document.body.classList.remove('ka-sun'); document.body.classList.remove('ka-blue'); var night=/^(kun-magazine|sec5)$/.test(b.dataset.section); document.body.classList.toggle('ka-night',night); if(night) stars(); if(/^kun-(cloud|profile|music|behind)$/.test(b.dataset.section)){ void document.body.offsetWidth; document.body.classList.add('ka-blue'); } }); });
+  document.getElementById('menuHomeBtn').addEventListener('click',function(){ document.body.classList.add('ka-sun'); document.body.classList.remove('ka-blue','ka-night'); });
   document.getElementById('menuHomeBtn').addEventListener('click',function(){ document.querySelectorAll('.ka-field').forEach(function(f){ show(f,'main'); }); });
   document.querySelectorAll('.nav-link').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(top,0); }); });
   document.querySelectorAll('.content-panel').forEach(function(p){
