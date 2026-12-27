@@ -1083,6 +1083,17 @@
   body:not(.home) .ka-songv,body.ka-sun .ka-songv{display:none;}
   body[data-song=jisa] [data-song=jisa],body[data-song=nayike] [data-song=nayike],body[data-song=feellove] [data-song=feellove]{display:block;}
   @media (min-width:1024px){ .ka-songv{max-width:1136px;padding:0 32px;} }
+  .ka-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:10px 18px 18px;} .ka-gal:empty{display:none;}
+  .ka-gal button{display:block;padding:0;border:0;background:#1f1a26;border-radius:4px;overflow:hidden;cursor:zoom-in;}
+  .ka-gal img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;}
+  .ka-gal video{grid-column:1/-1;display:block;width:100%;max-height:78vh;background:#000;border-radius:4px;}
+  .ka-gal button:focus-visible,.ka-light button:focus-visible{outline:2px solid #c9a45c;outline-offset:2px;}
+  .ka-light{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(8,7,10,.95);}
+  .ka-light img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+  .ka-light button{position:absolute;z-index:1;min-width:48px;min-height:48px;border:0;border-radius:24px;background:rgba(30,26,36,.85);color:#f1e9da;font-size:20px;cursor:pointer;}
+  .ka-light .x{right:12px;top:12px;} .ka-light .p{left:12px;bottom:18px;} .ka-light .n{right:12px;bottom:18px;}
+  .ka-tw-off{display:flex;align-items:center;justify-content:center;min-height:84px;padding:14px;border:1px solid #38444d;border-radius:12px;background:#15202b;color:#e7e9ea;font-size:14px;text-align:center;}
+  @media (min-width:1024px){ .ka-gal{grid-template-columns:repeat(4,1fr);} .ka-gal video{grid-column:span 2;} }
   .ka-sub{margin:8px 18px 0;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:500;font-size:15px;color:#f1e9da;}
   .ka-tws{display:grid;gap:22px;padding:14px 18px 22px;align-items:start;}
   .ka-tw{margin:0;min-width:0;}
@@ -1781,6 +1792,7 @@
       </div>
       <div class="card">
         <div class="social-group-title">Magic</div>
+        <div class="ka-gal" data-dir="photos/magic"></div>
         <div class="ka-vids">
           <figure class="ka-vid" data-yt="9y_lkzzdfa4"><iframe src="https://www.youtube.com/embed/9y_lkzzdfa4" title="[더매직스타 TOP7 결정전] 콜라보레이션 미션 패트릭 쿤 X NCT 쿤  #더매직스타" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[더매직스타 TOP7 결정전] 콜라보레이션 미션 패트릭 쿤 X NCT 쿤  #더매직스타</figcaption></figure>
           <figure class="ka-vid" data-yt="LrS8ONIIC_k"><iframe src="https://www.youtube.com/embed/LrS8ONIIC_k" title="[주간아 미방] ✨쿤 매직쇼에 오신 걸 환영합니다✨ 제작진들과 MC들을 깜짝 놀라게 한 쿤의 카드마술🃏 l EP.595" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[주간아 미방] ✨쿤 매직쇼에 오신 걸 환영합니다✨ 제작진들과 MC들을 깜짝 놀라게 한 쿤의 카드마술🃏 l EP.595</figcaption></figure>
@@ -2074,6 +2086,12 @@
       <div class="card">
         <div class="social-group-title">CEREAL</div>
         <p class="ka-note">CEREAL CHINA, November 2026 issue. KUN’s first magazine cover of 2026.<br>Producer: 罗浩宇 / Photographer: 诗扬 / Editor: Pru.Win / Makeup: LEE DAHYUN / Styling: PARK HYEYEON / Hair: KIM YONGWOON</p>
+        <div class="ka-gal" data-dir="photos/cereal"></div>
+        <h3 class="ka-sub">Interviews</h3>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="CYHDp-sQBkQ"><iframe src="https://www.youtube.com/embed/CYHDp-sQBkQ" title="【ENG SUB】261116 KUN Cereal Interview Full Clip" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>【ENG SUB】261116 KUN Cereal Interview Full Clip</figcaption></figure>
+          <figure class="ka-vid" data-bv="BV18msM6zEDG"><iframe src="https://player.bilibili.com/player.html?bvid=BV18msM6zEDG&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="【钱锟】Cereal快问快答 - 跳出镜头的滤镜，聆听最直白的内心" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>【钱锟】Cereal快问快答 - 跳出镜头的滤镜，聆听最直白的内心 <a href="https://www.bilibili.com/video/BV18msM6zEDG/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+        </div>
         <h3 class="ka-sub">Cover & photos</h3>
         <div class="ka-tws">
           <figure class="ka-tw"><iframe data-tw src="https://platform.twitter.com/embed/Tweet.html?id=2119295203920253133&amp;theme=dark&amp;dnt=true&amp;conversation=none" title="Covers — Five emotions, five sides of KUN" loading="lazy" allowfullscreen></iframe><figcaption>Covers — Five emotions, five sides of KUN<span><a href="https://weibo.com/3919779518/Rqq1psNQV" target="_blank" rel="noopener">Weibo →</a></span></figcaption></figure>
@@ -2091,7 +2109,7 @@
           <figure class="ka-tw"><iframe data-tw src="https://platform.twitter.com/embed/Tweet.html?id=2119326319129624720&amp;theme=dark&amp;dnt=true&amp;conversation=none" title="KUN’s Studio (Nov 8)" loading="lazy" allowfullscreen></iframe><figcaption>KUN’s Studio (Nov 8)<span><a href="https://v.douyin.com/1rJn7GlgaQM/" target="_blank" rel="noopener">Douyin →</a></span></figcaption></figure>
           <figure class="ka-tw"><iframe data-tw src="https://platform.twitter.com/embed/Tweet.html?id=2119763328176394461&amp;theme=dark&amp;dnt=true&amp;conversation=none" title="KUN’s Studio (Nov 9)" loading="lazy" allowfullscreen></iframe><figcaption>KUN’s Studio (Nov 9)<span><a href="https://weibo.com/9010792885/5363328975112162" target="_blank" rel="noopener">Weibo →</a></span></figcaption></figure>
         </div>
-        <h3 class="ka-sub">Interviews</h3>
+        <h3 class="ka-sub">Interviews on X</h3>
         <div class="ka-tws">
           <figure class="ka-tw"><iframe data-tw src="https://platform.twitter.com/embed/Tweet.html?id=2121831646492233888&amp;theme=dark&amp;dnt=true&amp;conversation=none" title="Interview (Nov 15)" loading="lazy" allowfullscreen></iframe><figcaption>Interview (Nov 15)<span><a href="https://weibo.com/3919779518/Rru0ki8bO" target="_blank" rel="noopener">Weibo →</a><a href="https://xhslink.com/o/4vJNUr60NQ7" target="_blank" rel="noopener">小红书 →</a></span></figcaption></figure>
           <figure class="ka-tw"><iframe data-tw src="https://platform.twitter.com/embed/Tweet.html?id=2122272370610327775&amp;theme=dark&amp;dnt=true&amp;conversation=none" title="Interview (Nov 16)" loading="lazy" allowfullscreen></iframe><figcaption>Interview (Nov 16)<span><a href="https://weibo.com/3919779518/RrFoNvPwU" target="_blank" rel="noopener">Weibo →</a></span></figcaption></figure>
@@ -2099,6 +2117,7 @@
       </div>
       <div class="card">
         <div class="social-group-title">iDOU Travel</div>
+        <div class="ka-gal" data-dir="photos/idou-travel"></div>
         <a class="link-item" href="https://mp.weixin.qq.com/s/HlQ4tB9pQYyHuKCGS73MIQ" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">钱锟 | 声声不息 璀璨闪耀</div></div><span class="link-arrow">→</span></a>
         <a class="link-item" href="http://xhslink.com/a/4ugqV3COGmB9" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">星Style｜钱锟 x 爱兜正片来袭 - 小红书</div></div><span class="link-arrow">→</span></a>
         <a class="link-item" href="http://xhslink.com/a/41DyfK36MmB9" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">星Style｜和锟哥一起🏂🏻滑雪吧！ - 小红书</div></div><span class="link-arrow">→</span></a>
@@ -2106,6 +2125,7 @@
       </div>
       <div class="card">
         <div class="social-group-title">NYLON JAPAN</div>
+        <div class="ka-gal" data-dir="photos/nylon-japan"></div>
         <div class="ka-vids one">
           <figure class="ka-vid" data-yt="nwTG_3_Jp-U"><iframe src="https://www.youtube.com/embed/nwTG_3_Jp-U" title="WayVとFENDI 舞い踊る自由への跳躍" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>WayVとFENDI 舞い踊る自由への跳躍</figcaption></figure>
         </div>
@@ -2113,6 +2133,7 @@
       </div>
       <div class="card">
         <div class="social-group-title">ARENA KOREA</div>
+        <div class="ka-gal" data-dir="photos/arena-korea"></div>
         <div class="ka-vids">
           <figure class="ka-vid" data-yt="RGHQUthh_zY"><iframe src="https://www.youtube.com/embed/RGHQUthh_zY" title="[ENG] WayV의 냉정과 열정 사이 &quot;우리 멤버를 소개합니다&quot; | ARENA HOMME+" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[ENG] WayV의 냉정과 열정 사이 &quot;우리 멤버를 소개합니다&quot; | ARENA HOMME+</figcaption></figure>
           <figure class="ka-vid" data-yt="H09oN7xaRbQ"><iframe src="https://www.youtube.com/embed/H09oN7xaRbQ" title="We looked good today💚🖤 | ARENA HOMME+ Photoshoot Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>We looked good today💚🖤 | ARENA HOMME+ Photoshoot Behind</figcaption></figure>
@@ -2122,6 +2143,7 @@
       </div>
       <div class="card">
         <div class="social-group-title">Praew</div>
+        <div class="ka-gal" data-dir="photos/praew"></div>
         <div class="ka-vids">
           <figure class="ka-vid" data-yt="GnWioL4cBHM"><iframe src="https://www.youtube.com/embed/GnWioL4cBHM" title="WayV เบื้องหลังแฟชั่นเซ็ตสุดเอ็กคลูซีฟ" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>WayV เบื้องหลังแฟชั่นเซ็ตสุดเอ็กคลูซีฟ</figcaption></figure>
           <figure class="ka-vid" data-yt="h4EQjcLKdac"><iframe src="https://www.youtube.com/embed/h4EQjcLKdac" title="จัดเต็มความพิเศษ! นิตยสารแพรว ครบรอบ 43 ปี กับแฟชั่นปกสุดพิเศษจาก WayV" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>จัดเต็มความพิเศษ! นิตยสารแพรว ครบรอบ 43 ปี กับแฟชั่นปกสุดพิเศษจาก WayV</figcaption></figure>
@@ -2131,6 +2153,7 @@
       </div>
       <div class="card">
         <div class="social-group-title">Harper’s BAZAAR MEN</div>
+        <div class="ka-gal" data-dir="photos/harpers-bazaar-men"></div>
         <div class="ka-vids one">
           <figure class="ka-vid" data-yt="f6hAGmGj2j0"><iframe src="https://www.youtube.com/embed/f6hAGmGj2j0" title="😉Let’s keep this one! | BAZAAR MEN Photoshoot Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>😉Let’s keep this one! | BAZAAR MEN Photoshoot Behind</figcaption></figure>
         </div>
@@ -2138,44 +2161,54 @@
       </div>
       <div class="card">
         <div class="social-group-title">L’OFFICIEL PH</div>
+        <div class="ka-gal" data-dir="photos/lofficiel"></div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/lofficiel" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">DAZED KOREA</div>
+        <div class="ka-gal" data-dir="photos/dazed-korea"></div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/dazed-korea" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">MAPS</div>
+        <div class="ka-gal" data-dir="photos/maps"></div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/maps" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">GINGER</div>
+        <div class="ka-gal" data-dir="photos/ginger"></div>
         <a class="link-item" href="https://mp.weixin.qq.com/s/ao3oYp15UXODYrjuGJMpCw" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">GINGER STAR | 钱锟 光合作用 逐渐成熟</div></div><span class="link-arrow">→</span></a>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/ginger" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">LEON young</div>
+        <div class="ka-gal" data-dir="photos/leon-young"></div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/leon-young" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">NYLON CHINA</div>
+        <div class="ka-gal" data-dir="photos/nylon-china"></div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/nylon-china" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">ELLE</div>
+        <div class="ka-gal" data-dir="photos/elle"></div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/elle" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">VOGUE KOREA</div>
+        <div class="ka-gal" data-dir="photos/vogue-korea"></div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/vogue-korea" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">InStyle</div>
+        <div class="ka-gal" data-dir="photos/instyle"></div>
         <a class="link-item" href="https://m.weibo.cn/status/4409236161541800" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">Weibo</div></div><span class="link-arrow">→</span></a>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/instyle" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">men’s uno young!</div>
+        <div class="ka-gal" data-dir="photos/mens-uno-young"></div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/mens-uno-young" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
     </div>
@@ -2197,6 +2230,54 @@
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/photo/2020" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">2020</div></div><span class="link-arrow">→</span></a>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/photo/2019" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">2019</div></div><span class="link-arrow">→</span></a>
       </div>
+<div class="ka-year" hidden>
+      <div class="card">
+        <div class="social-group-title">2026</div>
+        <div class="ka-gal" data-dir="photos/2026"></div>
+      </div>
+</div>
+<div class="ka-year" hidden>
+      <div class="card">
+        <div class="social-group-title">2025</div>
+        <div class="ka-gal" data-dir="photos/2025"></div>
+      </div>
+</div>
+<div class="ka-year" hidden>
+      <div class="card">
+        <div class="social-group-title">2024</div>
+        <div class="ka-gal" data-dir="photos/2024"></div>
+      </div>
+</div>
+<div class="ka-year" hidden>
+      <div class="card">
+        <div class="social-group-title">2023</div>
+        <div class="ka-gal" data-dir="photos/2023"></div>
+      </div>
+</div>
+<div class="ka-year" hidden>
+      <div class="card">
+        <div class="social-group-title">2022</div>
+        <div class="ka-gal" data-dir="photos/2022"></div>
+      </div>
+</div>
+<div class="ka-year" hidden>
+      <div class="card">
+        <div class="social-group-title">2021</div>
+        <div class="ka-gal" data-dir="photos/2021"></div>
+      </div>
+</div>
+<div class="ka-year" hidden>
+      <div class="card">
+        <div class="social-group-title">2020</div>
+        <div class="ka-gal" data-dir="photos/2020"></div>
+      </div>
+</div>
+<div class="ka-year" hidden>
+      <div class="card">
+        <div class="social-group-title">2019</div>
+        <div class="ka-gal" data-dir="photos/2019"></div>
+      </div>
+</div>
     </div>
         </div>
       </div>
@@ -3361,6 +3442,62 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
 })();
 </script>
 <script>
+// Photos and videos put into the photos/ folders of this repository appear by themselves
+(function(){
+  var REPO='kunsmiracle/kunsupport', asked=false, list=[], at=0, box=null;
+  var enc=function(p){ return p.split('/').map(encodeURIComponent).join('/'); };
+  function step(d){ at=(at+d+list.length)%list.length; box.querySelector('img').src=list[at]; }
+  function light(imgs,i){
+    list=imgs; at=i;
+    if(!box){
+      box=document.createElement('dialog'); box.className='ka-light';
+      box.innerHTML='<img alt=""><button class="p" type="button" aria-label="Previous">←</button><button class="n" type="button" aria-label="Next">→</button><button class="x" type="button" aria-label="Close">✕</button>';
+      document.body.appendChild(box);
+      box.querySelector('.p').onclick=function(){ step(-1); }; box.querySelector('.n').onclick=function(){ step(1); };
+      box.querySelector('.x').onclick=function(){ box.close(); };
+      box.addEventListener('click',function(e){ if(e.target.tagName==='IMG') box.close(); });
+      box.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); });
+    }
+    step(0); box.showModal();
+  }
+  function fill(paths){
+    document.querySelectorAll('.ka-gal').forEach(function(g){
+      var dir=g.dataset.dir+'/', mine=paths.filter(function(p){ return p.toLowerCase().indexOf(dir)===0; }).sort(function(a,b){ return a.localeCompare(b,undefined,{numeric:true}); });
+      var pics=mine.filter(function(p){ return /\.(jpe?g|png|webp|gif|avif)$/i.test(p); }).map(enc);
+      pics.forEach(function(p,i){
+        var b=document.createElement('button'), m=document.createElement('img'); b.type='button';
+        m.loading='lazy'; m.src=p; m.alt=(g.closest('.card').querySelector('.social-group-title').textContent)+' '+(i+1);
+        b.appendChild(m); b.onclick=function(){ light(pics,i); }; g.appendChild(b);
+      });
+      mine.filter(function(p){ return /\.(mp4|mov|webm|m4v)$/i.test(p); }).map(enc).forEach(function(p){
+        var v=document.createElement('video'); v.controls=true; v.playsInline=true; v.preload='metadata'; v.src=p+'#t=0.1'; g.appendChild(v);
+      });
+      var y=g.closest('.ka-year'); if(y) y.hidden=!g.children.length;
+    });
+  }
+  function load(){
+    if(asked) return; asked=true;
+    fetch('https://api.github.com/repos/'+REPO+'/git/trees/main?recursive=1').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+      var p=j.tree.filter(function(t){ return t.type==='blob' && /^photos\//i.test(t.path); }).map(function(t){ return t.path; });
+      try{ localStorage.setItem('kaPhotos',JSON.stringify(p)); }catch(e){}
+      fill(p);
+    }).catch(function(){ try{ fill(JSON.parse(localStorage.getItem('kaPhotos')||'[]')); }catch(e){} });
+  }
+  document.querySelectorAll('.nav-link').forEach(function(b){ if(/^kun-(magazine|photo|profile)$/.test(b.dataset.section)) b.addEventListener('click',load); });
+  document.querySelectorAll('.nav-link, .menu-home-btn').forEach(function(b){ b.addEventListener('click',function(){ document.querySelectorAll('.ka-gal video').forEach(function(v){ v.pause(); }); }); });
+  // where X is blocked, show a link in place of an empty frame
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(x){
+      if(!x.isIntersecting) return; var f=x.target; io.unobserve(f);
+      setTimeout(function(){
+        if(f.style.height) return;
+        var a=document.createElement('a'); a.className='ka-tw-off'; a.target='_blank'; a.rel='noopener';
+        a.href='https://x.com/KUNs_miracle/status/'+f.src.match(/id=(\d+)/)[1]; a.textContent='Open this post on X →'; f.replaceWith(a);
+      },12000);
+    }); });
+    document.querySelectorAll('iframe[data-tw]').forEach(function(f){ io.observe(f); });
+  }
+})();
 // X posts report their own height once they have loaded
 window.addEventListener('message', function(ev){
   if(ev.origin!=='https://platform.twitter.com') return;
