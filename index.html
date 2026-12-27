@@ -3417,13 +3417,15 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
       });
     });
   }
+  // photos already in the repository; files added later are found through the GitHub API
+  var KNOWN=["photos/cereal/cereal-01.webp", "photos/cereal/cereal-02.webp", "photos/cereal/cereal-03.webp", "photos/cereal/cereal-04.webp", "photos/cereal/cereal-05.webp", "photos/cereal/cereal-06.webp", "photos/cereal/cereal-07.webp", "photos/cereal/cereal-08.webp", "photos/cereal/cereal-09.webp", "photos/cereal/cereal-10.webp", "photos/cereal/cereal-11.webp", "photos/cereal/cereal-12.webp", "photos/cereal/cereal-13.webp", "photos/cereal/cereal-14.webp", "photos/cereal/cereal-15.webp", "photos/cereal/cereal-16.webp", "photos/cereal/cereal-17.webp", "photos/cereal/cereal-18.webp", "photos/cereal/cereal-19.webp", "photos/cereal/cereal-film.mp4", "photos/fashion-beijing/fashion-beijing-01.webp", "photos/fashion-beijing/fashion-beijing-02.webp", "photos/fashion-beijing/fashion-beijing-03.webp", "photos/fashion-beijing/fashion-beijing-04.webp", "photos/fashion-beijing/fashion-beijing-05.webp", "photos/fashion-beijing/fashion-beijing-06.webp", "photos/fashion-beijing/fashion-beijing-07.webp", "photos/fashion-beijing/fashion-beijing-08.webp", "photos/fashion-beijing/fashion-beijing-09.webp", "photos/fashion-beijing/fashion-beijing-10.webp", "photos/fashion-beijing/fashion-beijing-11.webp"];
   function load(){
     if(asked) return; asked=true;
+    fill(KNOWN);
     fetch('https://api.github.com/repos/'+REPO+'/git/trees/main?recursive=1').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
       var p=j.tree.filter(function(t){ return t.type==='blob' && /^photos\//i.test(t.path); }).map(function(t){ return t.path; });
-      try{ localStorage.setItem('kaPhotos',JSON.stringify(p)); }catch(e){}
-      fill(p);
-    }).catch(function(){ try{ fill(JSON.parse(localStorage.getItem('kaPhotos')||'[]')); }catch(e){} });
+      if(p.slice().sort().join()!==KNOWN.slice().sort().join()){ document.querySelectorAll('.ka-gal').forEach(function(g){ g.textContent=''; }); fill(p); }
+    }).catch(function(){});
   }
   document.querySelectorAll('.nav-link').forEach(function(b){ if(/^kun-(magazine|profile)$/.test(b.dataset.section)) b.addEventListener('click',load); });
   document.querySelectorAll('.nav-link, .menu-home-btn').forEach(function(b){ b.addEventListener('click',function(){ document.querySelectorAll('.ka-gal video').forEach(function(v){ v.pause(); }); }); });
