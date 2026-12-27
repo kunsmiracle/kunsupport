@@ -1534,6 +1534,12 @@ kaSky();
           </button>
         </li>
 
+        <li class="nav-item" data-section="kun-magic">
+          <button class="nav-link" data-section="kun-magic">
+            <span data-i18n="kaMagic">Magic</span>
+          </button>
+        </li>
+
         <li class="nav-item" data-section="kun-cloud">
           <button class="nav-link" data-section="kun-cloud">
             <span data-i18n="kaCloud">KUN&#x27;s Cloud</span>
@@ -1881,7 +1887,20 @@ kaSky();
         <a class="link-item" href="https://weibo.com/5172275879/5008525894093208" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">Weibo</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
-        <div class="social-group-title">Magic</div>
+        <div class="social-group-title">Contact us</div>
+        <a class="link-item" href="https://x.com/KUNs_miracle" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">X: @KUNs_miracle</div></div><span class="link-arrow">→</span></a>
+      </div>
+    </div>
+        </div>
+      </div>
+
+      <!-- Content Panel: Magic -->
+      <div class="content-panel" id="panel-kun-magic">
+        <div class="wrap">
+    <div class="section-block">
+      <div class="section-head"><div class="section-title" data-i18n="kaMagic">Magic</div></div>
+      <div class="card">
+        <div class="social-group-title">Videos</div>
         <div class="ka-gal" data-dir="photos/magic"></div>
         <div class="ka-vids">
           <figure class="ka-vid" data-yt="sgmH5aph5qs"><iframe src="https://www.youtube.com/embed/sgmH5aph5qs" title="아이돌 최초! 스트리트 매직 도전! | WayV KUN" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>아이돌 최초! 스트리트 매직 도전! | WayV KUN</figcaption></figure>
@@ -1894,10 +1913,6 @@ kaSky();
           <figure class="ka-vid" data-yt="0UhNQQYGUeE"><iframe src="https://www.youtube.com/embed/0UhNQQYGUeE" title="[EN/JP/CN] &quot;형들 여긴 왜 왔어요?&quot; 불꺼진 전직장 습격사건 | EP.10 WayV | 이쪽으로올래2" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[EN/JP/CN] &quot;형들 여긴 왜 왔어요?&quot; 불꺼진 전직장 습격사건 | EP.10 WayV | 이쪽으로올래2</figcaption></figure>
         </div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magic" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
-      </div>
-      <div class="card">
-        <div class="social-group-title">Contact us</div>
-        <a class="link-item" href="https://x.com/KUNs_miracle" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">X: @KUNs_miracle</div></div><span class="link-arrow">→</span></a>
       </div>
     </div>
         </div>
@@ -3103,6 +3118,13 @@ kaSky();
   Object.assign(translations.th, {"kaMapHint": "แตะสถานที่ แล้วโดรนจะพาไปยังวิดีโอ", "kaTurn": "เปิดไพ่ทั้งหมด"});
   Object.assign(translations.id, {"kaMapHint": "Ketuk sebuah tempat dan drone akan membawamu ke videonya.", "kaTurn": "Buka semua kartu"});
   Object.assign(translations.es, {"kaMapHint": "Toca un lugar y el dron te llevará al vídeo.", "kaTurn": "Girar todas las cartas"});
+  translations.en.kaMagic = 'Magic';
+  translations.ko.kaMagic = '매직';
+  translations.zh.kaMagic = '魔术';
+  translations.ja.kaMagic = 'マジック';
+  translations.th.kaMagic = 'เมจิก';
+  translations.id.kaMagic = 'Magic';
+  translations.es.kaMagic = 'Magia';
   let currentLang = 'en';
 
   function applyLang(lang) {
@@ -3520,7 +3542,7 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
       if(p.slice().sort().join()!==KNOWN.slice().sort().join()){ document.querySelectorAll('.ka-gal').forEach(function(g){ g.textContent=''; }); fill(p); }
     }).catch(function(){});
   }
-  document.querySelectorAll('.nav-link').forEach(function(b){ if(/^kun-(magazine|profile)$/.test(b.dataset.section)) b.addEventListener('click',load); });
+  document.querySelectorAll('.nav-link').forEach(function(b){ if(/^kun-(magazine|magic)$/.test(b.dataset.section)) b.addEventListener('click',load); });
   document.querySelectorAll('.nav-link, .menu-home-btn').forEach(function(b){ b.addEventListener('click',function(){ document.querySelectorAll('.ka-gal video').forEach(function(v){ v.pause(); }); }); });
 })();
 // Show the videos that belong to the open song
@@ -3545,8 +3567,8 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
   function top(){ window.scrollTo(0,0); }
   // Bubble menu. Each bubble: x, y, diameter on tall screens (% of the field width), label (always English), where it goes, then x, y, diameter on wide screens
   var MENU={
-    main:[[27,24,44,'','Solo Songs','>songs',12,14,20],[73,37,40,'','Support Guide','>guide',33.5,11,18.5],[24,68,38,'','KUN’s Cloud','kun-cloud',54.5,15,18.5],[67,77,34,'','Profile','kun-profile',74,11,16.5],
-          [27,107,38,'','Features & Covers','kun-music',23,36.5,19],[68,114,37,'','KUN’s Behind','kun-behind',91,19,17.5],[27,145,34,'','Magazine','kun-magazine',47,36.5,17],[71,151,34,'','Social Media','sec5',70,37.5,18]],
+    main:[[26,20,40,'','Solo Songs','>songs',12,14,20],[72,38,38,'','Support Guide','>guide',33.5,11,18.5],[25,59,36,'','KUN’s Cloud','kun-cloud',54.5,15,18.5],[70,75.5,34,'','Profile','kun-profile',74,11,16.5],
+          [71,111,33,'','Magic','kun-magic',91,19.5,16],[26,96,36,'','Features & Covers','kun-music',19.5,36.5,18.5],[26,131.5,34,'','KUN’s Behind','kun-behind',42,36.5,17.5],[71,146,35,'','Magazine','kun-magazine',63,37,17],[28,163.5,30,'','Social Media','sec5',83.5,38.5,17.5]],
     songs:[[29,29,50,'','Time Difference','sec-jisa',15,20,26],[76,44,42,'','FEEL&TALK','sec-feelntalk',40,12.5,20],[27,81,42,'','Too Many Lies','sec-toomanylies',63,22,20.5],[74,92,45,'','Feel Love and Talk','sec-feellove',86,14,21.5],
            [34,132,44,'','The Moment','sec-nayike',45,37,20.5],[76,142,28,'','Back','>main',82,39,13.5]],
     guide:[[32,34,54,'','Pre-Release Preparation','sec1',19,22,27],[71,82,52,'','Settings Before Release','sec3',48,17,26],[30,126,52,'','Streaming Guide','sec4',78,23,27],[76,142,28,'','Back','>main',49,42,13.5]]
@@ -3618,7 +3640,7 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
   }
   window.addEventListener('resize',function(){ if(document.body.classList.contains('ka-night')) stars(); });
   // sunset on the home page, black once a bubble opens a page or a song
-  document.querySelectorAll('.nav-link,.nav-sub-link').forEach(function(b){ b.addEventListener('click',function(){ document.body.classList.remove('ka-sun'); document.body.classList.remove('ka-blue'); var night=/^(kun-magazine|sec5)$/.test(b.dataset.section); document.body.classList.toggle('ka-night',night); if(night) stars(); if(/^kun-(cloud|profile|music|behind)$/.test(b.dataset.section)){ void document.body.offsetWidth; document.body.classList.add('ka-blue'); } }); });
+  document.querySelectorAll('.nav-link,.nav-sub-link').forEach(function(b){ b.addEventListener('click',function(){ document.body.classList.remove('ka-sun'); document.body.classList.remove('ka-blue'); var night=/^(kun-magazine|sec5)$/.test(b.dataset.section); document.body.classList.toggle('ka-night',night); if(night) stars(); if(/^kun-(cloud|profile|magic|music|behind)$/.test(b.dataset.section)){ void document.body.offsetWidth; document.body.classList.add('ka-blue'); } }); });
   document.getElementById('menuHomeBtn').addEventListener('click',function(){ document.body.classList.add('ka-sun'); document.body.classList.remove('ka-blue','ka-night'); });
   document.getElementById('menuHomeBtn').addEventListener('click',function(){ document.querySelectorAll('.ka-field').forEach(function(f){ show(f,'main'); }); });
   document.querySelectorAll('.nav-link').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(top,0); }); });
