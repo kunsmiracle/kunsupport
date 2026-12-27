@@ -1078,6 +1078,11 @@
   .ka-vid{margin:0;min-width:0;}
   .ka-vid iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:4px;background:#1f1a26;}
   .ka-vid figcaption{margin-top:9px;font-size:13.5px;line-height:1.55;color:#d8cfc0;overflow-wrap:anywhere;}
+  .ka-vid figcaption a{color:#c9a45c;white-space:nowrap;}
+  .ka-songv{max-width:640px;margin:28px auto 0;padding:0 24px;} .ka-songv-set{display:none;}
+  body:not(.home) .ka-songv,body.ka-sun .ka-songv{display:none;}
+  body[data-song=jisa] [data-song=jisa],body[data-song=nayike] [data-song=nayike],body[data-song=feellove] [data-song=feellove]{display:block;}
+  @media (min-width:1024px){ .ka-songv{max-width:1136px;padding:0 32px;} }
   @media (min-width:1024px){ .ka-vids:not(.one){grid-template-columns:1fr 1fr;} }
   /* ===== Opening: the clouds part ===== */
   .ka-lock,.ka-lock body{overflow:hidden;}
@@ -1212,6 +1217,7 @@
   body.ka-blue .content-panel .card{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.9);border-radius:4px;}
   body.ka-blue .content-panel .social-group-title{color:#1f4f82;}
   body.ka-blue .content-panel .ka-vid figcaption{color:#1a2f48;}
+  body.ka-blue .content-panel .ka-vid figcaption a{color:#1f4f82;}
   body.ka-blue .content-panel .ka-dl dt{color:#1f4f82;font-weight:500;} body.ka-blue .content-panel .ka-dl dd{color:#14283f;} body.ka-blue .content-panel .ka-dl > div{border-bottom-color:rgba(20,48,79,.28);}
   body.ka-blue .content-panel .link-title{color:#14283f;} body.ka-blue .content-panel .link-arrow{color:#1f4f82;} body.ka-blue .content-panel .link-item{border-bottom-color:rgba(20,48,79,.2);}
   body.ka-blue .content-panel button:focus-visible{outline-color:#081729;}
@@ -1418,6 +1424,12 @@
         <li class="nav-item" data-section="kun-cloud">
           <button class="nav-link" data-section="kun-cloud">
             <span data-i18n="kaCloud">KUN&#x27;s Cloud</span>
+          </button>
+        </li>
+
+        <li class="nav-item" data-section="kun-behind">
+          <button class="nav-link" data-section="kun-behind">
+            <span data-i18n="kaBehind">KUN&#x27;s Behind</span>
           </button>
         </li>
 
@@ -1901,6 +1913,63 @@
         </div>
       </div>
 
+      <!-- Content Panel: KUN's Behind -->
+      <div class="content-panel" id="panel-kun-behind">
+        <div class="wrap">
+    <div class="section-block">
+      <div class="section-head"><div class="section-title" data-i18n="kaBehind">KUN&#x27;s Behind</div></div>
+      <div class="card">
+        <div class="social-group-title">KUN&#x27;s Behind</div>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="iWjbLIXQ0RQ"><iframe src="https://www.youtube.com/embed/iWjbLIXQ0RQ" title="我紧张到快要吐了😱 ｜KUN’s Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>我紧张到快要吐了😱 ｜KUN’s Behind</figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1fEnn6VEZR"><iframe src="https://player.bilibili.com/player.html?bvid=BV1fEnn6VEZR&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="带你体验在演唱会和粉丝无伴奏大合唱💚 ｜KUN’s Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>带你体验在演唱会和粉丝无伴奏大合唱💚 ｜KUN’s Behind <a href="https://www.bilibili.com/video/BV1fEnn6VEZR/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1b9NX6yE7p"><iframe src="https://player.bilibili.com/player.html?bvid=BV1b9NX6yE7p&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="挑战一口气看完八分钟《Feel Love and Talk》练习室😉 | KUN&#x27;s Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>挑战一口气看完八分钟《Feel Love and Talk》练习室😉 | KUN&#x27;s Behind <a href="https://www.bilibili.com/video/BV1b9NX6yE7p/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1qi9jB3EFx"><iframe src="https://player.bilibili.com/player.html?bvid=BV1qi9jB3EFx&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="10W粉Q&amp;A来啦😎｜KUN’s Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>10W粉Q&amp;A来啦😎｜KUN’s Behind <a href="https://www.bilibili.com/video/BV1qi9jB3EFx/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1z1XTBJE73"><iframe src="https://player.bilibili.com/player.html?bvid=BV1z1XTBJE73&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="我在影石当店长啦📷｜KUN’s Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>我在影石当店长啦📷｜KUN’s Behind <a href="https://www.bilibili.com/video/BV1z1XTBJE73/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-yt="Yqcdf7b0Ii4"><iframe src="https://www.youtube.com/embed/Yqcdf7b0Ii4" title="POV：Performing on stage as a WayV member🕺｜KUN’s Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>POV：Performing on stage as a WayV member🕺｜KUN’s Behind</figcaption></figure>
+          <figure class="ka-vid" data-yt="471ShnvBGHM"><iframe src="https://www.youtube.com/embed/471ShnvBGHM" title="Visiting Mediastorm - China’s Most Famous Content-Creation Team💪｜KUN’s Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Visiting Mediastorm - China’s Most Famous Content-Creation Team💪｜KUN’s Behind</figcaption></figure>
+          <figure class="ka-vid" data-yt="uuxHRsMRggE"><iframe src="https://www.youtube.com/embed/uuxHRsMRggE" title="Super Express from Mediastorm📦 | KUN’s Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Super Express from Mediastorm📦 | KUN’s Behind</figcaption></figure>
+          <figure class="ka-vid" data-yt="DvFhYymWU_8"><iframe src="https://www.youtube.com/embed/DvFhYymWU_8" title="The Untold Stories Behind WayV’s Music 🤫 | KUN’s Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>The Untold Stories Behind WayV’s Music 🤫 | KUN’s Behind</figcaption></figure>
+          <figure class="ka-vid" data-yt="aH2ev2RsjrU"><iframe src="https://www.youtube.com/embed/aH2ev2RsjrU" title="What cameras do I use?📸 | KUN&#x27;s Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>What cameras do I use?📸 | KUN&#x27;s Behind</figcaption></figure>
+        </div>
+      </div>
+      <div class="card">
+        <div class="social-group-title">KUN&#x27;s Vlog</div>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-bv="BV1Uvx46WEGK"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Uvx46WEGK&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="高能量爱豆的一天1.0🕺 | KUN&#x27;s Vlog" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>高能量爱豆的一天1.0🕺 | KUN&#x27;s Vlog <a href="https://www.bilibili.com/video/BV1Uvx46WEGK/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1WdHQ6GEWx"><iframe src="https://player.bilibili.com/player.html?bvid=BV1WdHQ6GEWx&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="在汉斯季默巡演听到了大结果🎼 | KUN&#x27;s Vlog" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>在汉斯季默巡演听到了大结果🎼 | KUN&#x27;s Vlog <a href="https://www.bilibili.com/video/BV1WdHQ6GEWx/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+        </div>
+      </div>
+      <div class="card">
+        <div class="social-group-title">With YAO CHEN</div>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-bv="BV1QbVuzhETV"><iframe src="https://player.bilibili.com/player.html?bvid=BV1QbVuzhETV&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="【姚琛VLOG】在热带雨林暴走，主打一个来都来了！｜ 疯游世界（西双版纳篇）" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>【姚琛VLOG】在热带雨林暴走，主打一个来都来了！｜ 疯游世界（西双版纳篇） <a href="https://www.bilibili.com/video/BV1QbVuzhETV/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1WpETzxE4g"><iframe src="https://player.bilibili.com/player.html?bvid=BV1WpETzxE4g&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="【姚琛VLOG】坐高铁直达老挝，体验一把凌晨五点的布施｜ 疯游世界（琅勃拉邦篇）" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>【姚琛VLOG】坐高铁直达老挝，体验一把凌晨五点的布施｜ 疯游世界（琅勃拉邦篇） <a href="https://www.bilibili.com/video/BV1WpETzxE4g/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1xgJuzKEje"><iframe src="https://player.bilibili.com/player.html?bvid=BV1xgJuzKEje&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="感受西双版纳雨林×老挝古城的对视瞬间 | 你看风景我看你" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>感受西双版纳雨林×老挝古城的对视瞬间 | 你看风景我看你 <a href="https://www.bilibili.com/video/BV1xgJuzKEje/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+        </div>
+      </div>
+      <div class="card">
+        <div class="social-group-title">Interviews &amp; Guest</div>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-bv="BV18jKJ6REns"><iframe src="https://player.bilibili.com/player.html?bvid=BV18jKJ6REns&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="【见到你很高兴】专访钱锟：追星运爆棚的秘诀是对前辈主动出击！福建人说绕口令天花板夯爆了" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>【见到你很高兴】专访钱锟：追星运爆棚的秘诀是对前辈主动出击！福建人说绕口令天花板夯爆了 <a href="https://www.bilibili.com/video/BV18jKJ6REns/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1VR6SBcEnx"><iframe src="https://player.bilibili.com/player.html?bvid=BV1VR6SBcEnx&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="钱锟来了！聊聊他和威神V从未曝光过的幕后故事｜声外之物 第六集" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>钱锟来了！聊聊他和威神V从未曝光过的幕后故事｜声外之物 第六集 <a href="https://www.bilibili.com/video/BV1VR6SBcEnx/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1vmbazrEeo"><iframe src="https://player.bilibili.com/player.html?bvid=BV1vmbazrEeo&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="把SM爱豆拐进韩国便利店!2h清空货架芝士瀑布炫迷糊了" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>把SM爱豆拐进韩国便利店!2h清空货架芝士瀑布炫迷糊了 <a href="https://www.bilibili.com/video/BV1vmbazrEeo/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV11hE36xEGc"><iframe src="https://player.bilibili.com/player.html?bvid=BV11hE36xEGc&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="《问你一个人类梦寐以求的深奥问题（旷野版）》MV上线" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>《问你一个人类梦寐以求的深奥问题（旷野版）》MV上线 <a href="https://www.bilibili.com/video/BV11hE36xEGc/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+        </div>
+      </div>
+      <div class="card">
+        <div class="social-group-title">More</div>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="mQbX6zfXkXk"><iframe src="https://www.youtube.com/embed/mQbX6zfXkXk" title="走过的每一步都算数" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>走过的每一步都算数</figcaption></figure>
+          <figure class="ka-vid" data-yt="cMj_wRmjjgc"><iframe src="https://www.youtube.com/embed/cMj_wRmjjgc" title="Work with me✍️ | 1 Hour KUN playlist" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Work with me✍️ | 1 Hour KUN playlist</figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1agMnz1EgF"><iframe src="https://player.bilibili.com/player.html?bvid=BV1agMnz1EgF&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="以前制作的但没用上的INTRO" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>以前制作的但没用上的INTRO <a href="https://www.bilibili.com/video/BV1agMnz1EgF/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1QFLNzQEnm"><iframe src="https://player.bilibili.com/player.html?bvid=BV1QFLNzQEnm&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="B站我来了！带着锟的云~" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>B站我来了！带着锟的云~ <a href="https://www.bilibili.com/video/BV1QFLNzQEnm/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+        </div>
+      </div>
+    </div>
+        </div>
+      </div>
+
       <!-- Content Panel: Music -->
       <div class="content-panel" id="panel-kun-music">
         <div class="wrap">
@@ -1953,9 +2022,17 @@
         </div>
       </div>
       <div class="card">
+        <div class="social-group-title">OUTTA MY WAY</div>
+        <p class="ka-note">YAO CHEN "OUTTA MY WAY (Feat. KUN of WayV)" M/V</p>
+        <div class="ka-vids one">
+          <figure class="ka-vid" data-bv="BV1h2DXBbETn"><iframe src="https://player.bilibili.com/player.html?bvid=BV1h2DXBbETn&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="姚琛-&quot;OUTTA MY WAY（Feat. 锟 of 威神V）&quot; M/V" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>姚琛-&quot;OUTTA MY WAY（Feat. 锟 of 威神V）&quot; M/V <a href="https://www.bilibili.com/video/BV1h2DXBbETn/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+        </div>
+      </div>
+      <div class="card">
         <div class="social-group-title">Cover</div>
         <p class="ka-note">Arranged by KUN</p>
         <div class="ka-vids">
+          <figure class="ka-vid" data-yt="aTxxU25MGPM"><iframe src="https://www.youtube.com/embed/aTxxU25MGPM" title="钱锟《亲爱的你啊》| 这是你们的故事☁️" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>钱锟《亲爱的你啊》| 这是你们的故事☁️</figcaption></figure>
           <figure class="ka-vid" data-yt="T1DhaFkT57k"><iframe src="https://www.youtube.com/embed/T1DhaFkT57k" title="[Play V] Sam Smith - How Do You Sleep? (Cover by. KUN)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[Play V] Sam Smith - How Do You Sleep? (Cover by. KUN)</figcaption></figure>
           <figure class="ka-vid" data-yt="at8Eo6ds0TU"><iframe src="https://www.youtube.com/embed/at8Eo6ds0TU" title="Cover | KUN, TEN, XIAOJUN - โต๊ะริม (Melt) (NONT TANONT)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Cover | KUN, TEN, XIAOJUN - โต๊ะริม (Melt) (NONT TANONT)</figcaption></figure>
           <figure class="ka-vid" data-yt="E_AYlWKqiic"><iframe src="https://www.youtube.com/embed/E_AYlWKqiic" title="Cover｜KUN, CHENLE - free love (HONNE)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Cover｜KUN, CHENLE - free love (HONNE)</figcaption></figure>
@@ -2380,6 +2457,39 @@
     }
   });
 </script>
+
+<!-- ===== Videos for each song ===== -->
+<div class="ka-songv">
+  <div class="ka-songv-set" data-song="jisa">
+      <div class="card">
+        <div class="social-group-title">Videos</div>
+        <div class="ka-vids one">
+          <figure class="ka-vid" data-bv="BV1Szk4zUER9"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Szk4zUER9&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="《时差》钱锟 | 唱给你们" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>《时差》钱锟 | 唱给你们 <a href="https://www.bilibili.com/video/BV1Szk4zUER9/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+        </div>
+      </div>
+  </div>
+  <div class="ka-songv-set" data-song="nayike">
+      <div class="card">
+        <div class="social-group-title">Videos</div>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-bv="BV1KGja6VE15"><iframe src="https://player.bilibili.com/player.html?bvid=BV1KGja6VE15&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="钱锟《那一刻心动》| 送给一路同行的我们❤️" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>钱锟《那一刻心动》| 送给一路同行的我们❤️ <a href="https://www.bilibili.com/video/BV1KGja6VE15/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1HRpg6dE7V"><iframe src="https://player.bilibili.com/player.html?bvid=BV1HRpg6dE7V&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="钱锟《那一刻心动》原创打歌舞台｜「一打歌儿」水乡特辑ep03" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>钱锟《那一刻心动》原创打歌舞台｜「一打歌儿」水乡特辑ep03 <a href="https://www.bilibili.com/video/BV1HRpg6dE7V/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1a8ph6YEVk"><iframe src="https://player.bilibili.com/player.html?bvid=BV1a8ph6YEVk&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="大惊喜？即将开启新篇章！听小挪分享灵感瞬间｜钱锟「一打歌儿」水乡特辑音乐短采" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>大惊喜？即将开启新篇章！听小挪分享灵感瞬间｜钱锟「一打歌儿」水乡特辑音乐短采 <a href="https://www.bilibili.com/video/BV1a8ph6YEVk/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1RyH265Esf"><iframe src="https://player.bilibili.com/player.html?bvid=BV1RyH265Esf&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="钱锟《那一刻心动》预告｜准备和我在水乡一起感受心动瞬间❤︎「一打歌儿」水乡特辑" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>钱锟《那一刻心动》预告｜准备和我在水乡一起感受心动瞬间❤︎「一打歌儿」水乡特辑 <a href="https://www.bilibili.com/video/BV1RyH265Esf/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1whJw6bESc"><iframe src="https://player.bilibili.com/player.html?bvid=BV1whJw6bESc&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="我的首支SOLO单曲要来啦！" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>我的首支SOLO单曲要来啦！ <a href="https://www.bilibili.com/video/BV1whJw6bESc/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+        </div>
+      </div>
+  </div>
+  <div class="ka-songv-set" data-song="feellove">
+      <div class="card">
+        <div class="social-group-title">Videos</div>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-bv="BV1b9NX6yE7p"><iframe src="https://player.bilibili.com/player.html?bvid=BV1b9NX6yE7p&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="挑战一口气看完八分钟《Feel Love and Talk》练习室😉 | KUN&#x27;s Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>挑战一口气看完八分钟《Feel Love and Talk》练习室😉 | KUN&#x27;s Behind <a href="https://www.bilibili.com/video/BV1b9NX6yE7p/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+          <figure class="ka-vid" data-bv="BV1VMTv6gEXa"><iframe src="https://player.bilibili.com/player.html?bvid=BV1VMTv6gEXa&amp;autoplay=0&amp;poster=1&amp;danmaku=0" title="没错这是很性感的一首歌🙈 | 钱锟《Feel Love and Talk》预告" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>没错这是很性感的一首歌🙈 | 钱锟《Feel Love and Talk》预告 <a href="https://www.bilibili.com/video/BV1VMTv6gEXa/" target="_blank" rel="noopener">Bilibili →</a></figcaption></figure>
+        </div>
+      </div>
+  </div>
+</div>
 
 <!-- ===== Bubble menu on the home page (phones, tablets) ===== -->
 <div class="ka-home-bubs"></div>
@@ -2826,13 +2936,13 @@
   };
 
   // ===== KUN's Miracle archive translations =====
-  Object.assign(translations.en, {"kaProfile": "About KUN", "kaCloud": "KUN's Cloud", "kaMusic": "Music", "kaMagazine": "Magazine", "kaPhoto": "Photo", "kaPhotos": "View photos (Google Sites)", "kaCloudIntro": "There is a cloud on the phone where various things are stored. KUN has been storing his outdoor activities and other personal experiences in the cloud, and he wanted to leave them as vlogs. Cloud means both the cloud of the phone and the cloud in the sky. KUN's Cloud is filmed and edited by KUN himself."});
-  Object.assign(translations.ko, {"kaProfile": "KUN 소개", "kaCloud": "KUN's Cloud", "kaMusic": "음악", "kaMagazine": "매거진", "kaPhoto": "사진", "kaPhotos": "사진 보기 (Google Sites)", "kaCloudIntro": "휴대폰에는 여러 가지를 저장하는 클라우드가 있습니다. KUN은 야외 활동과 개인적인 경험을 클라우드에 저장해 왔고, 이를 브이로그로 남기고 싶어 했습니다. Cloud는 휴대폰의 클라우드와 하늘의 구름을 모두 뜻합니다. KUN's Cloud는 KUN이 직접 촬영하고 편집합니다."});
-  Object.assign(translations.zh, {"kaProfile": "关于 KUN", "kaCloud": "KUN's Cloud", "kaMusic": "音乐", "kaMagazine": "杂志", "kaPhoto": "照片", "kaPhotos": "查看照片 (Google Sites)", "kaCloudIntro": "手机里有存放各种内容的云端。KUN 一直把户外活动和个人经历存在云端，并希望以 vlog 的形式留存下来。Cloud 既指手机的云端，也指天空中的云。KUN's Cloud 由 KUN 亲自拍摄和剪辑。"});
-  Object.assign(translations.ja, {"kaProfile": "KUNについて", "kaCloud": "KUN's Cloud", "kaMusic": "音楽", "kaMagazine": "雑誌", "kaPhoto": "写真", "kaPhotos": "写真を見る (Google Sites)", "kaCloudIntro": "スマホには、いろいろなものを保存するクラウドがあります。KUNはアウトドア活動や個人的な体験をクラウドに保存していて、それをvlogとして残したいと考えました。Cloudは、スマホのクラウドと空の雲の両方を意味しています。KUN's CloudはKUN本人が撮影・編集しています。"});
-  Object.assign(translations.th, {"kaProfile": "เกี่ยวกับ KUN", "kaCloud": "KUN's Cloud", "kaMusic": "เพลง", "kaMagazine": "นิตยสาร", "kaPhoto": "รูปภาพ", "kaPhotos": "ดูรูปภาพ (Google Sites)", "kaCloudIntro": "ในโทรศัพท์มีคลาวด์สำหรับเก็บสิ่งต่าง ๆ KUN เก็บกิจกรรมกลางแจ้งและประสบการณ์ส่วนตัวไว้ในคลาวด์ และอยากบันทึกไว้เป็น vlog คำว่า Cloud หมายถึงทั้งคลาวด์ในโทรศัพท์และเมฆบนท้องฟ้า KUN's Cloud ถ่ายทำและตัดต่อโดย KUN เอง"});
-  Object.assign(translations.id, {"kaProfile": "Tentang KUN", "kaCloud": "KUN's Cloud", "kaMusic": "Musik", "kaMagazine": "Majalah", "kaPhoto": "Foto", "kaPhotos": "Lihat foto (Google Sites)", "kaCloudIntro": "Di ponsel ada cloud tempat menyimpan berbagai hal. KUN menyimpan kegiatan luar ruangan dan pengalaman pribadinya di cloud, dan ingin mengabadikannya sebagai vlog. Cloud berarti cloud di ponsel sekaligus awan di langit. KUN's Cloud direkam dan diedit sendiri oleh KUN."});
-  Object.assign(translations.es, {"kaProfile": "Sobre KUN", "kaCloud": "KUN's Cloud", "kaMusic": "Música", "kaMagazine": "Revistas", "kaPhoto": "Fotos", "kaPhotos": "Ver fotos (Google Sites)", "kaCloudIntro": "En el teléfono hay una nube donde se guardan muchas cosas. KUN ha guardado en ella sus actividades al aire libre y otras experiencias personales, y quiso conservarlas como vlogs. Cloud significa tanto la nube del teléfono como la del cielo. KUN graba y edita KUN's Cloud él mismo."});
+  Object.assign(translations.en, {"kaProfile": "About KUN", "kaCloud": "KUN's Cloud", "kaMusic": "Music", "kaMagazine": "Magazine", "kaPhoto": "Photo", "kaPhotos": "View photos (Google Sites)", "kaCloudIntro": "There is a cloud on the phone where various things are stored. KUN has been storing his outdoor activities and other personal experiences in the cloud, and he wanted to leave them as vlogs. Cloud means both the cloud of the phone and the cloud in the sky. KUN's Cloud is filmed and edited by KUN himself.", "kaBehind": "KUN's Behind"});
+  Object.assign(translations.ko, {"kaProfile": "KUN 소개", "kaCloud": "KUN's Cloud", "kaMusic": "음악", "kaMagazine": "매거진", "kaPhoto": "사진", "kaPhotos": "사진 보기 (Google Sites)", "kaCloudIntro": "휴대폰에는 여러 가지를 저장하는 클라우드가 있습니다. KUN은 야외 활동과 개인적인 경험을 클라우드에 저장해 왔고, 이를 브이로그로 남기고 싶어 했습니다. Cloud는 휴대폰의 클라우드와 하늘의 구름을 모두 뜻합니다. KUN's Cloud는 KUN이 직접 촬영하고 편집합니다.", "kaBehind": "KUN's Behind"});
+  Object.assign(translations.zh, {"kaProfile": "关于 KUN", "kaCloud": "KUN's Cloud", "kaMusic": "音乐", "kaMagazine": "杂志", "kaPhoto": "照片", "kaPhotos": "查看照片 (Google Sites)", "kaCloudIntro": "手机里有存放各种内容的云端。KUN 一直把户外活动和个人经历存在云端，并希望以 vlog 的形式留存下来。Cloud 既指手机的云端，也指天空中的云。KUN's Cloud 由 KUN 亲自拍摄和剪辑。", "kaBehind": "KUN's Behind"});
+  Object.assign(translations.ja, {"kaProfile": "KUNについて", "kaCloud": "KUN's Cloud", "kaMusic": "音楽", "kaMagazine": "雑誌", "kaPhoto": "写真", "kaPhotos": "写真を見る (Google Sites)", "kaCloudIntro": "スマホには、いろいろなものを保存するクラウドがあります。KUNはアウトドア活動や個人的な体験をクラウドに保存していて、それをvlogとして残したいと考えました。Cloudは、スマホのクラウドと空の雲の両方を意味しています。KUN's CloudはKUN本人が撮影・編集しています。", "kaBehind": "KUN's Behind"});
+  Object.assign(translations.th, {"kaProfile": "เกี่ยวกับ KUN", "kaCloud": "KUN's Cloud", "kaMusic": "เพลง", "kaMagazine": "นิตยสาร", "kaPhoto": "รูปภาพ", "kaPhotos": "ดูรูปภาพ (Google Sites)", "kaCloudIntro": "ในโทรศัพท์มีคลาวด์สำหรับเก็บสิ่งต่าง ๆ KUN เก็บกิจกรรมกลางแจ้งและประสบการณ์ส่วนตัวไว้ในคลาวด์ และอยากบันทึกไว้เป็น vlog คำว่า Cloud หมายถึงทั้งคลาวด์ในโทรศัพท์และเมฆบนท้องฟ้า KUN's Cloud ถ่ายทำและตัดต่อโดย KUN เอง", "kaBehind": "KUN's Behind"});
+  Object.assign(translations.id, {"kaProfile": "Tentang KUN", "kaCloud": "KUN's Cloud", "kaMusic": "Musik", "kaMagazine": "Majalah", "kaPhoto": "Foto", "kaPhotos": "Lihat foto (Google Sites)", "kaCloudIntro": "Di ponsel ada cloud tempat menyimpan berbagai hal. KUN menyimpan kegiatan luar ruangan dan pengalaman pribadinya di cloud, dan ingin mengabadikannya sebagai vlog. Cloud berarti cloud di ponsel sekaligus awan di langit. KUN's Cloud direkam dan diedit sendiri oleh KUN.", "kaBehind": "KUN's Behind"});
+  Object.assign(translations.es, {"kaProfile": "Sobre KUN", "kaCloud": "KUN's Cloud", "kaMusic": "Música", "kaMagazine": "Revistas", "kaPhoto": "Fotos", "kaPhotos": "Ver fotos (Google Sites)", "kaCloudIntro": "En el teléfono hay una nube donde se guardan muchas cosas. KUN ha guardado en ella sus actividades al aire libre y otras experiencias personales, y quiso conservarlas como vlogs. Cloud significa tanto la nube del teléfono como la del cielo. KUN graba y edita KUN's Cloud él mismo.", "kaBehind": "KUN's Behind"});
   Object.assign(translations.en, {"kaGSongs": "Solo songs", "kaGGuide": "Support guide", "kaGArchive": "About KUN", "menuHome": "Home", "kaProfile": "Profile", "kaMusic": "Features & covers", "sec5Title": "Social media", "kaBack": "Back", "kaMenu": "Menu", "kaClose": "Close"});
   Object.assign(translations.ko, {"kaGSongs": "솔로곡", "kaGGuide": "응원 가이드", "kaGArchive": "KUN 알아보기", "menuHome": "홈", "kaProfile": "프로필", "kaMusic": "참여곡·<wbr>커버", "sec5Title": "공식 SNS", "kaBack": "뒤로", "kaMenu": "메뉴", "kaClose": "닫기"});
   Object.assign(translations.zh, {"kaGSongs": "个人单曲", "kaGGuide": "应援指南", "kaGArchive": "了解 KUN", "menuHome": "首页", "kaProfile": "个人资料", "kaMusic": "参与歌曲·<wbr>翻唱", "sec5Title": "官方账号", "kaBack": "返回", "kaMenu": "菜单", "kaClose": "关闭"});
@@ -3217,6 +3327,8 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
 })();
 </script>
 <script>
+// Show the videos that belong to the open song
+(function(){ var f=window.__applyView; window.__applyView=function(v){ document.body.dataset.song=v; f(v); }; })();
 // ===== KUN's Miracle archive: a video that was started stops when moving to another page =====
 (function(){
   var played=[];
@@ -3237,8 +3349,8 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
   function top(){ window.scrollTo(0,0); }
   // Bubble menu. Each bubble: x, y, diameter on tall screens (% of the field width), label (always English), where it goes, then x, y, diameter on wide screens
   var MENU={
-    main:[[27,27,46,'','Solo Songs','>songs',13,14,21],[75,42,42,'','Support Guide','>guide',37,11.5,19],[25,74,40,'','KUN’s Cloud','kun-cloud',60,15,19],[70,84,37,'','Profile','kun-profile',84,12,17.5],
-          [28,118,42,'','Features & Covers','kun-music',25,37,20],[73,121,31,'','Magazine','kun-magazine',48,34,15.5],[42,157,32,'','Photos','kun-photo',68.5,38,16],[80,156,34,'','Social Media','sec5',88,34.5,17]],
+    main:[[27,24,44,'','Solo Songs','>songs',12,14,20],[73,37,40,'','Support Guide','>guide',33.5,11,18.5],[24,68,38,'','KUN’s Cloud','kun-cloud',54.5,15,18.5],[67,77,34,'','Profile','kun-profile',74,11,16.5],
+          [27,107,38,'','Features & Covers','kun-music',23,36.5,19],[68,114,37,'','KUN’s Behind','kun-behind',91,19,17.5],[25,145,31,'','Magazine','kun-magazine',44,36,16],[56,152,29,'','Photos','kun-photo',63,38,15.5],[85,147,28,'','Social Media','sec5',80.5,37.5,16.5]],
     songs:[[29,29,50,'','Time Difference','sec-jisa',15,20,26],[76,44,42,'','FEEL&TALK','sec-feelntalk',40,12.5,20],[27,81,42,'','Too Many Lies','sec-toomanylies',63,22,20.5],[74,92,45,'','Feel Love and Talk','sec-feellove',86,14,21.5],
            [34,132,44,'','The Moment','sec-nayike',45,37,20.5],[76,142,28,'','Back','>main',82,39,13.5]],
     guide:[[32,34,54,'','Pre-Release Preparation','sec1',19,22,27],[71,82,52,'','Settings Before Release','sec3',48,17,26],[30,126,52,'','Streaming Guide','sec4',78,23,27],[76,142,28,'','Back','>main',49,42,13.5]]
@@ -3261,7 +3373,7 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
       var lv=document.createElement('div'); lv.className='ka-lv'+(name==='main'?' in':''); lv.dataset.lv=name; lv.hidden=name!=='main';
       MENU[name].forEach(function(m,i){
         var b=document.createElement('button'); b.type='button'; b.className='ka-b'; b.dataset.to=m[5];
-        b.style.cssText='--x1:'+m[0]+';--y1:'+m[1]+';--d1:'+m[2]+';--x2:'+m[6]+';--y2:'+m[7]+';--d2:'+m[8]+';--i:'+i+';--a:'+[0,-24,16,-10,30,-34,12,-18][i]+'deg;--t:'+(4.2+(i*7%5)*0.55)+'s;--w:-'+(i*1.3)+'s';
+        b.style.cssText='--x1:'+m[0]+';--y1:'+m[1]+';--d1:'+m[2]+';--x2:'+m[6]+';--y2:'+m[7]+';--d2:'+m[8]+';--i:'+i+';--a:'+[0,-24,16,-10,30,-20,-34,12,-18][i]+'deg;--t:'+(4.2+(i*7%5)*0.55)+'s;--w:-'+(i*1.3)+'s';
         b.appendChild(skin(m[3],m[4]));
         b.addEventListener('click',function(e){
           if(b.classList.contains('pop')) return;
