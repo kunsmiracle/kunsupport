@@ -1281,7 +1281,8 @@
   .ka-count-b{display:block;padding:4px 8px 6px;border:0;background:none;color:var(--ink);font:italic 600 18px/1.1 'Cormorant Garamond',serif;text-align:left;cursor:pointer;}
   .ka-count-b:focus-visible{outline:2px solid var(--ink);border-radius:8px;}
   .ka-count-t{display:block;margin:0 0 5px 1px;}
-  html.ka-counting body.ka-sun .ka-home-bubs{padding:46px 0 2px;}
+  body.ka-sun .ka-home-bubs{padding:0;overflow:clip;}
+  .ka-over{overflow:hidden;} .ka-over > .ka-field{flex:none;}
   /* split-flap tiles */
   .ka-flaps{display:flex;gap:.28em;font:600 24px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums tabular-nums;color:#fff;}
   .ka-fu{display:flex;align-items:flex-end;gap:.07em;} .ka-fu em{margin:0 0 .1em .1em;color:var(--ink);font-size:.62em;}
@@ -1301,8 +1302,6 @@
   .ka-count-b .hd{display:block;color:var(--ink);font-size:clamp(32px,9.4vw,46px);line-height:1;white-space:nowrap;text-shadow:0 0 22px rgba(255,150,50,.85),0 0 4px rgba(120,40,10,.8);animation:kaGlow 3.6s ease-in-out infinite alternate;}
   @keyframes kaGlow{to{text-shadow:0 0 38px rgba(255,176,80,1),0 0 6px rgba(120,40,10,.8);}}
   @media (min-width:761px){ .ka-count{left:50%;transform:translateX(-50%);top:8px;} .ka-count-b{font-size:21px;text-align:center;} .ka-flaps{font-size:30px;} }
-  @media (min-width:761px){ html.ka-counting body.ka-sun .ka-home-bubs{padding:88px 0 0;} html.ka-counting .ka-home-bubs .ka-field{width:min(90vw,calc((100vh - 200px)/1.78));} }
-  @media (min-width:761px) and (min-aspect-ratio:1/1){ html.ka-counting .ka-home-bubs .ka-field{width:min(92vw,1180px,calc((100vh - 130px)*2));} }
 
   /* boarding pass */
   .ka-pass{width:min(92vw,400px);max-width:none;max-height:96vh;margin:auto;padding:0;border:0;background:none;color:#3a1c12;overflow:visible;--ink:#6b2414;--tone:104,38,16;}
@@ -3682,7 +3681,7 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
   function show(field,name,focus){
     field.querySelectorAll('.ka-lv').forEach(function(l){
       l.hidden=l.dataset.lv!==name; l.classList.remove('in');
-      if(!l.hidden){ void l.offsetWidth; l.classList.add('in'); if(focus) l.querySelector('.ka-b').focus({preventScroll:true}); }
+      if(!l.hidden){ if(window.kaScatter) kaScatter(l); void l.offsetWidth; l.classList.add('in'); if(focus) l.querySelector('.ka-b').focus({preventScroll:true}); }
     });
   }
   function bubbles(host){
@@ -3831,6 +3830,39 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
   }
   function tick(){ var was=root.dataset.sky; kaSky(); if(was!==root.dataset.sky){ starKey=''; stars(); } count(); fire(); }
 
+  // --- bubbles drift to a new random place every time a set of them appears; they never overlap or leave the screen
+  window.kaScatter=function(lv){
+    var field=lv.parentNode, menu=!!field.closest('.ka-over'), W=Math.min(root.clientWidth,1400), H=innerHeight-(menu?62:0), wide=W>760;
+    var list=[].slice.call(lv.children), n=list.length, gap=7+Math.min(W*.012,12), foot=menu?14:20, block=[];
+    field.style.cssText='width:'+W+'px;height:'+H+'px;aspect-ratio:auto;margin:0 auto';
+    if(!menu){
+      var off=(root.clientWidth-W)/2; block.push([W+off-98,-99,W+off+99,68]);
+      if(mode==='day') block.push(wide?[W/2-170,-99,W/2+170,66]:[-99,-99,290,60]); else if(mode) block.push(wide?[W/2-152,-99,W/2+152,104]:[-99,-99,250,92]);
+    }
+    var area=W*H-(menu?0:wide?40000:W*70), base=Math.sqrt(area*.47*1.273/n), top=wide?250:W*.46;
+    var c=list.map(function(b){
+      var word=Math.max.apply(0,b.textContent.split(' ').map(function(t){ return t.length; })), need=Math.max(86,word*9.6);
+      return {b:b,need:need,d:Math.max(need,Math.min(top*(.7+Math.random()*.3),base*(.82+Math.random()*.4)))};
+    });
+    c.forEach(function(p,i){ // start far from the ones already placed
+      var best=-1; for(var k=0;k<14;k++){ var x=p.d/2+Math.random()*(W-p.d), y=p.d/2+Math.random()*(H-p.d), m=1e9; for(var j=0;j<i;j++) m=Math.min(m,Math.hypot(x-c[j].x,y-c[j].y)-c[j].d/2); if(m>best){ best=m; p.x=x; p.y=y; } }
+    });
+    for(var it=1;it<900;it++){
+      var bad=0;
+      for(var i=0;i<n;i++){
+        var p=c[i], r=p.d/2;
+        for(var j=i+1;j<n;j++){ var q=c[j], dx=q.x-p.x, dy=q.y-p.y, L=Math.hypot(dx,dy)||1, o=r+q.d/2+gap-L; if(o>0){ bad=Math.max(bad,o); o*=.52; p.x-=dx/L*o; p.y-=dy/L*o; q.x+=dx/L*o; q.y+=dy/L*o; } }
+        block.forEach(function(z){ var nx=Math.max(z[0],Math.min(p.x,z[2])), ny=Math.max(z[1],Math.min(p.y,z[3])), ex=p.x-nx, ey=p.y-ny, L=Math.hypot(ex,ey), o=r+4-L; if(o>0){ bad=Math.max(bad,o); if(L<1){ p.y+=o+20; } else { p.x+=ex/L*o; p.y+=ey/L*o; } } });
+        var mx=r+3+W*.014, my=r+3+W*.019; p.x=Math.max(mx,Math.min(W-mx,p.x)); p.y=Math.max(my,Math.min(H-my-foot+8,p.y));
+      }
+      if(bad<1) break;
+      if(it%45===0) c.forEach(function(p){ p.d=Math.max(p.need*(it>500?.9:1),p.d*.965); });
+    }
+    c.forEach(function(p){ var v=function(k,x){ p.b.style.setProperty(k,x); }, u=100/W; v('--x1',p.x*u); v('--x2',p.x*u); v('--y1',p.y*u); v('--y2',p.y*u); v('--d1',p.d*u); v('--d2',p.d*u); v('--a',(Math.random()*70-35).toFixed()+'deg'); v('--w','-'+(Math.random()*6).toFixed(1)+'s'); });
+  };
+  function scatterAll(){ each('.ka-home-bubs .ka-lv:not([hidden]),.ka-over:not([hidden]) .ka-lv:not([hidden])',kaScatter); }
+  var sw=innerWidth, sh=innerHeight; window.addEventListener('resize',function(){ if(innerWidth===sw&&Math.abs(innerHeight-sh)<130) return; sw=innerWidth; sh=innerHeight; scatterAll(); });
+
   // --- fireworks on the day
   var fc,fg,fw,fh,raf=0,parts=[],rockets=[],next=0,shots=0,prev=0;
   var HUE=['255,150,46','255,196,84','255,232,170','255,112,48','255,140,150'];
@@ -3865,7 +3897,7 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
   document.addEventListener('visibilitychange',tick); window.addEventListener('resize',stars);
   setInterval(function(){ if(!document.hidden) tick(); },1000);
   each('.nav-link,.nav-sub-link,#menuHomeBtn',function(b){ b.addEventListener('click',function(){ stars(); fire(); }); });
-  stars(); tick();
+  stars(); tick(); scatterAll();
 
   // --- gold dust and playing cards when a bubble bursts
   var dc,dg,bits=[],dr=0,dp=0;
