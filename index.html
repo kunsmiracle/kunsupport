@@ -1424,7 +1424,7 @@
   .ka-meet h2,.ka-meet h3{margin:0;color:#0f2f55;font:600 27px/1.25 'Cormorant Garamond','Noto Serif SC',serif;text-wrap:balance;}
   .ka-meet :is(h2,h3){font-variant-numeric:lining-nums;word-break:auto-phrase;} .ka-meet section{margin:0 0 26px;}
   .ka-cap{display:grid;overflow:hidden;border-radius:18px;background:#fffaf0;box-shadow:0 16px 40px rgba(16,40,72,.28);}
-  .ka-cap img{display:block;width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 18%;}
+  .ka-cap img{display:block;width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 12%;}
   .ka-cap > div{padding:22px 22px 24px;}
   .ka-cap .kick{margin:0 0 6px;color:#b34a00;font:italic 600 20px/1.3 'Cormorant Garamond','Noto Serif SC',serif;}
   .ka-cap .nm{margin:0;color:#6b2414;font:600 56px/1 'Cormorant Garamond',serif;} .ka-cap .nm span{margin-left:.35em;font:600 26px/1 'Noto Serif SC',serif;color:#8a4a30;}
@@ -2025,7 +2025,7 @@ kaSky();
     <div class="section-block">
       <div class="section-head"><div class="section-title" data-i18n="kaProfile">About KUN</div></div>
       <div class="ka-meet">
-        <section class="ka-cap"><img src="photos/cereal/cereal-10.webp" alt="KUN, photographed for CEREAL CHINA, November 2026" width="1440" height="1800"><div><p class="kick" data-i18n="mKick">This is your captain</p><p class="nm">KUN<span lang="zh">钱锟</span></p><p class="role" data-i18n="mRole">Leader and main vocalist of WayV</p><p class="lead" data-i18n="mLead">KUN (Qian Kun, 钱锟) leads WayV. He writes, composes and arranges music, performs magic, and films and edits his own travels.</p></div></section>
+        <section class="ka-cap"><img src="meet-kun/kun.webp" alt="KUN in a light blue denim shirt, looking at the camera" width="1300" height="2045"><div><p class="kick" data-i18n="mKick">This is your captain</p><p class="nm">KUN<span lang="zh">钱锟</span></p><p class="role" data-i18n="mRole">Leader and main vocalist of WayV</p><p class="lead" data-i18n="mLead">KUN (Qian Kun, 钱锟) leads WayV. He writes, composes and arranges music, performs magic, and films and edits his own travels.</p></div></section>
         <section class="ka-next" id="kaShow"><h3 data-i18n="mShow">Next: CLOUD KNOWS</h3><p data-i18n="s_lead">KUN’s birthday concert in Hangzhou. Venue tickets are sold out, but you can watch the whole show live on bilibili.</p><p class="end" data-i18n="s_leadEnd">The live show has ended. With a plan, you can still watch the full replay on bilibili.</p>
           <div class="ka-when"><span data-i18n="s_time">Live stream starts</span><b></b><small data-i18n="s_cst">19:00 China time</small></div>
           <div class="ka-btns"><a href="https://www.bilibili.com/blackboard/era/sQPOoNKMOdolsaM5.html" target="_blank" rel="noopener" class="go" data-i18n="s_buy">Buy on bilibili</a><a href="https://live.bilibili.com/1980122046" target="_blank" rel="noopener" data-i18n="s_room">Open the live room</a><a href="https://weibo.com/6988800170/5379982320208142" target="_blank" rel="noopener" data-i18n="s_ann">KUN’s invitation</a><a href="https://x.com/KUNs_miracle/status/2136435791513727118" target="_blank" rel="noopener" data-i18n="s_shots">Guide with screenshots</a><button type="button" data-share="cloud-knows" data-i18n="kaShare">Share</button></div>
@@ -4125,7 +4125,7 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
   window.kaToast=function(t){ var d=document.createElement('div'); d.className='ka-toast'; d.setAttribute('role','status'); d.textContent=t; document.body.appendChild(d); setTimeout(function(){ d.remove(); },2400); };
   NAME['cloud-knows']='CLOUD KNOWS: how to watch KUN’s birthday concert';
   function share(){
-    var s=this.dataset.share||location.hash.slice(1), url='https://kunsmiracle.github.io/kunsupport/'+(/^(meet|cloud-knows)$/.test(s)?s+'/':NAME[s]?'#'+s:''), text=(NAME[s]?NAME[s]+' | ':'')+'KUN’s Miracle — KUN 钱锟 (WayV) #KUN #钱锟 #WayV';
+    var s=this.dataset.share||location.hash.slice(1), url='https://kunsmiracle.github.io/kunsupport/'+(s==='meet'?'meet-kun/':s==='cloud-knows'?'cloud-knows/':NAME[s]?'#'+s:''), text=(NAME[s]?NAME[s]+' | ':'')+'KUN’s Miracle — KUN 钱锟 (WayV) #KUN #钱锟 #WayV';
     if(navigator.share&&matchMedia('(pointer:coarse)').matches) navigator.share({title:(NAME[s]||'KUN’s Miracle'),text:text,url:url}).catch(function(){});
     else if(navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ kaToast(word('kaCopied')); },function(){ prompt('',url); });
     else prompt('',url);
