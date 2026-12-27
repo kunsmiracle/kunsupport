@@ -1074,13 +1074,11 @@
   .ka-dl > div:last-child{border-bottom:none;}
   .ka-dl dt{flex:0 0 104px;color:#c9a45c;}
   .ka-dl dd{margin:0;flex:1;min-width:0;color:#d8cfc0;overflow-wrap:anywhere;}
-  .ka-vid{border-bottom:1px solid #2a2430;}
-  .ka-vid summary{display:flex;align-items:center;gap:12px;padding:14px 18px;font-size:14px;line-height:1.6;color:var(--cream);cursor:pointer;list-style:none;overflow-wrap:anywhere;}
-  .ka-vid summary::-webkit-details-marker{display:none;}
-  .ka-vid summary::before{content:"▶\FE0E";color:#c9a45c;font-size:11px;flex-shrink:0;}
-  .ka-vid[open] summary::before{content:"▼\FE0E";}
-  .ka-frame{padding:0 18px 16px;}
-  .ka-frame iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;}
+  .ka-vids{display:grid;gap:20px;padding:14px 18px 20px;}
+  .ka-vid{margin:0;min-width:0;}
+  .ka-vid iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:4px;background:#1f1a26;}
+  .ka-vid figcaption{margin-top:9px;font-size:13.5px;line-height:1.55;color:#d8cfc0;overflow-wrap:anywhere;}
+  @media (min-width:1024px){ .ka-vids:not(.one){grid-template-columns:1fr 1fr;} }
   /* ===== Opening: the clouds part ===== */
   .ka-lock,.ka-lock body{overflow:hidden;}
   .ka-intro{position:fixed;inset:0;z-index:5000;overflow:hidden;cursor:pointer;transition:opacity .3s;animation:kaGone 0s 7s forwards;}
@@ -1189,7 +1187,40 @@
   .ka-over-bar,.ka-over .ka-field{position:relative;}
   .ka-over-bar button{color:#5a2114;font-weight:500;}
   @media (prefers-reduced-motion:reduce){ .ka-bg .ka-gz{animation:none;} }
+  /* ===== KUN's Cloud and Profile pages: clear blue sky with the opening's thin clouds, in white ===== */
+  .ka-blue-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#527fb0 0%,#6289b8 20%,#7096be 42%,#809fbf 62%,#93a4bb 77%,#9495a8 87%,#7e8199 94%,#68728f 100%);opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s;}
+  body.ka-blue .ka-blue-bg{opacity:1;visibility:visible;transition:opacity .7s;}
+  .ka-blue-bg .ka-gz{filter:grayscale(1) brightness(1.55);opacity:var(--o);}
+  body:not(.ka-blue) .ka-blue-bg .ka-gz{animation:none;}
+  .ka-blue-bg .drift{width:max(105vw,120vh);height:max(62vw,72vh);animation:kaDrift 40s ease-in-out infinite alternate;}
+  .ka-blue-bg .d1{--o:1;left:-30%;top:-12%;} .ka-blue-bg .d2{--o:1;right:-34%;top:20%;animation-duration:52s;animation-direction:alternate-reverse;} .ka-blue-bg .d3{--o:.85;left:-16%;bottom:-22%;animation-duration:60s;}
+  /* on arrival, clouds cover the page for a moment and drift apart, as in the opening */
+  .ka-blue-veil{position:fixed;inset:0;z-index:180;overflow:hidden;pointer-events:none;display:none;}
+  body.ka-blue .ka-blue-veil{display:block;}
+  .ka-blue-veil .ka-gz{width:112vmax;height:92vmax;filter:grayscale(1) brightness(1.55);opacity:0;}
+  .ka-blue-veil .pl{left:calc(26% - 56vmax);animation:kaSkyL 2.9s cubic-bezier(.42,.02,.35,1) both;} .ka-blue-veil .pr{left:calc(74% - 56vmax);animation:kaSkyR 2.9s cubic-bezier(.42,.02,.35,1) both;}
+  .ka-blue-veil .up{top:calc(24% - 46vmax);} .ka-blue-veil .dn{top:calc(78% - 46vmax);}
+  @keyframes kaSkyL{0%,22%{opacity:1;}100%{transform:translate3d(-85%,-3%,0) scale(1.25);opacity:0;}}
+  @keyframes kaSkyR{0%,22%{opacity:1;}100%{transform:translate3d(85%,3%,0) scale(1.25);opacity:0;}}
+
+  body.ka-blue .content-panel .section-title{color:#081729;}
+  body.ka-blue .content-panel .section-head{border-bottom-color:rgba(8,23,41,.35);}
+  body.ka-blue .content-panel .ka-back{color:#081729;font-weight:500;}
+  body.ka-blue .content-panel .ka-lead{padding:16px 18px;background:rgba(255,255,255,.7);border-radius:4px;color:#14283f;}
+  body.ka-blue .content-panel .ka-chips button{background:rgba(255,255,255,.8);border-color:#fff;color:#14304f;}
+  body.ka-blue .content-panel .ka-chips button:hover{background:#fff;color:#1d5590;}
+  body.ka-blue .content-panel .card{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.9);border-radius:4px;}
+  body.ka-blue .content-panel .social-group-title{color:#1f4f82;}
+  body.ka-blue .content-panel .ka-vid figcaption{color:#1a2f48;}
+  body.ka-blue .content-panel .ka-dl dt{color:#1f4f82;font-weight:500;} body.ka-blue .content-panel .ka-dl dd{color:#14283f;} body.ka-blue .content-panel .ka-dl > div{border-bottom-color:rgba(20,48,79,.28);}
+  body.ka-blue .content-panel .link-title{color:#14283f;} body.ka-blue .content-panel .link-arrow{color:#1f4f82;} body.ka-blue .content-panel .link-item{border-bottom-color:rgba(20,48,79,.2);}
+  body.ka-blue .content-panel button:focus-visible{outline-color:#081729;}
+  body.ka-blue > footer{color:#fff !important;border-top-color:rgba(255,255,255,.4) !important;}
+  body.ka-blue .sidebar-nav{background:rgba(14,30,52,.86);}
+  body.ka-blue .ka-menu-btn .ka-skin{background-color:rgba(24,54,92,.86);box-shadow:0 6px 20px rgba(16,40,72,.4);}
+  @media (prefers-reduced-motion:reduce){ .ka-blue-bg .drift{animation:none;} body.ka-blue .ka-blue-veil{display:none;} }
 </style>
+
 
 
 
@@ -1197,6 +1228,8 @@
 <body class="home ka-sun">
 
 <div class="ka-bg" aria-hidden="true"><div class="ka-gz g1 c1"></div><div class="ka-gz g2 c2"></div><div class="ka-gz g3 c3"></div><div class="ka-gz g1 c4"></div></div>
+<div class="ka-blue-bg" aria-hidden="true"><div class="ka-gz g1 drift d1"></div><div class="ka-gz g2 drift d2"></div><div class="ka-gz g3 drift d3"></div></div>
+<div class="ka-blue-veil" aria-hidden="true"><div class="ka-gz g4 pl up"></div><div class="ka-gz g5 pr up"></div><div class="ka-gz g5 pl dn"></div><div class="ka-gz g4 pr dn"></div></div>
 
 <!-- ===== Opening: the clouds part ===== -->
 <div class="ka-intro" id="kaIntro" aria-hidden="true">
@@ -1728,13 +1761,15 @@
       </div>
       <div class="card">
         <div class="social-group-title">Magic</div>
-        <details class="ka-vid" data-yt="9y_lkzzdfa4"><summary>[더매직스타 TOP7 결정전] 콜라보레이션 미션 패트릭 쿤 X NCT 쿤  #더매직스타</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="LrS8ONIIC_k"><summary>[주간아 미방] ✨쿤 매직쇼에 오신 걸 환영합니다✨ 제작진들과 MC들을 깜짝 놀라게 한 쿤의 카드마술🃏 l EP.595</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="wkxSg_CzNOU"><summary>WayV &quot;매직치엔 쿤&quot; #순간뽀짝세상에이런아이돌이</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="Gb8r0z5uodk"><summary>아기천사 쿤의 카드 마술쇼! #MOVE</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="CP3gZ7eXg8M"><summary>NCT 미니게임천국 #번외편: 쿤의 마술 (KUN&#x27;s Magic Trick)</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="D5ZW6BMSs_Y"><summary>[WayV-log] WayV&#x27;s Magic Show in the Waiting room</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="0UhNQQYGUeE"><summary>[EN/JP/CN] &quot;형들 여긴 왜 왔어요?&quot; 불꺼진 전직장 습격사건 | EP.10 WayV | 이쪽으로올래2</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="9y_lkzzdfa4"><iframe src="https://www.youtube.com/embed/9y_lkzzdfa4" title="[더매직스타 TOP7 결정전] 콜라보레이션 미션 패트릭 쿤 X NCT 쿤  #더매직스타" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[더매직스타 TOP7 결정전] 콜라보레이션 미션 패트릭 쿤 X NCT 쿤  #더매직스타</figcaption></figure>
+          <figure class="ka-vid" data-yt="LrS8ONIIC_k"><iframe src="https://www.youtube.com/embed/LrS8ONIIC_k" title="[주간아 미방] ✨쿤 매직쇼에 오신 걸 환영합니다✨ 제작진들과 MC들을 깜짝 놀라게 한 쿤의 카드마술🃏 l EP.595" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[주간아 미방] ✨쿤 매직쇼에 오신 걸 환영합니다✨ 제작진들과 MC들을 깜짝 놀라게 한 쿤의 카드마술🃏 l EP.595</figcaption></figure>
+          <figure class="ka-vid" data-yt="wkxSg_CzNOU"><iframe src="https://www.youtube.com/embed/wkxSg_CzNOU" title="WayV &quot;매직치엔 쿤&quot; #순간뽀짝세상에이런아이돌이" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>WayV &quot;매직치엔 쿤&quot; #순간뽀짝세상에이런아이돌이</figcaption></figure>
+          <figure class="ka-vid" data-yt="Gb8r0z5uodk"><iframe src="https://www.youtube.com/embed/Gb8r0z5uodk" title="아기천사 쿤의 카드 마술쇼! #MOVE" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>아기천사 쿤의 카드 마술쇼! #MOVE</figcaption></figure>
+          <figure class="ka-vid" data-yt="CP3gZ7eXg8M"><iframe src="https://www.youtube.com/embed/CP3gZ7eXg8M" title="NCT 미니게임천국 #번외편: 쿤의 마술 (KUN&#x27;s Magic Trick)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>NCT 미니게임천국 #번외편: 쿤의 마술 (KUN&#x27;s Magic Trick)</figcaption></figure>
+          <figure class="ka-vid" data-yt="D5ZW6BMSs_Y"><iframe src="https://www.youtube.com/embed/D5ZW6BMSs_Y" title="[WayV-log] WayV&#x27;s Magic Show in the Waiting room" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] WayV&#x27;s Magic Show in the Waiting room</figcaption></figure>
+          <figure class="ka-vid" data-yt="0UhNQQYGUeE"><iframe src="https://www.youtube.com/embed/0UhNQQYGUeE" title="[EN/JP/CN] &quot;형들 여긴 왜 왔어요?&quot; 불꺼진 전직장 습격사건 | EP.10 WayV | 이쪽으로올래2" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[EN/JP/CN] &quot;형들 여긴 왜 왔어요?&quot; 불꺼진 전직장 습격사건 | EP.10 WayV | 이쪽으로올래2</figcaption></figure>
+        </div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magic" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
@@ -1753,43 +1788,57 @@
       <p class="ka-lead" data-i18n="kaCloudIntro"></p>
       <div class="card">
         <div class="social-group-title">Jeju Island</div>
-        <details class="ka-vid" data-yt="r59td6qj3So"><summary>Spring Road Trip in Jeju Island🌊 | KUN&#x27;s Cloud</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids one">
+          <figure class="ka-vid" data-yt="r59td6qj3So"><iframe src="https://www.youtube.com/embed/r59td6qj3So" title="Spring Road Trip in Jeju Island🌊 | KUN&#x27;s Cloud" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Spring Road Trip in Jeju Island🌊 | KUN&#x27;s Cloud</figcaption></figure>
+        </div>
       </div>
       <div class="card">
         <div class="social-group-title">Western Sichuan</div>
-        <details class="ka-vid" data-yt="mNQE8eUz7Ak"><summary>[WayV Road] 🏔️Western Sichuan Ep.1 | Lenggacuo | KUN’s Cloud</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="qAtrEjE_HVE"><summary>[WayV Road] 🏔️Western Sichuan Ep.2 | Genie Southern Route (1) | KUN’s Cloud</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="vRPJbGd5ql0"><summary>[WayV Road] 🏔️Western Sichuan Ep.3 | Genie Southern Route (2) | KUN’s Cloud</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="nfdgg2NxdHI"><summary>[WayV Road] 🏔️Western Sichuan Ep.4 | Cuopugou &amp; Litang | KUN’s Cloud</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="mNQE8eUz7Ak"><iframe src="https://www.youtube.com/embed/mNQE8eUz7Ak" title="[WayV Road] 🏔️Western Sichuan Ep.1 | Lenggacuo | KUN’s Cloud" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV Road] 🏔️Western Sichuan Ep.1 | Lenggacuo | KUN’s Cloud</figcaption></figure>
+          <figure class="ka-vid" data-yt="qAtrEjE_HVE"><iframe src="https://www.youtube.com/embed/qAtrEjE_HVE" title="[WayV Road] 🏔️Western Sichuan Ep.2 | Genie Southern Route (1) | KUN’s Cloud" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV Road] 🏔️Western Sichuan Ep.2 | Genie Southern Route (1) | KUN’s Cloud</figcaption></figure>
+          <figure class="ka-vid" data-yt="vRPJbGd5ql0"><iframe src="https://www.youtube.com/embed/vRPJbGd5ql0" title="[WayV Road] 🏔️Western Sichuan Ep.3 | Genie Southern Route (2) | KUN’s Cloud" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV Road] 🏔️Western Sichuan Ep.3 | Genie Southern Route (2) | KUN’s Cloud</figcaption></figure>
+          <figure class="ka-vid" data-yt="nfdgg2NxdHI"><iframe src="https://www.youtube.com/embed/nfdgg2NxdHI" title="[WayV Road] 🏔️Western Sichuan Ep.4 | Cuopugou &amp; Litang | KUN’s Cloud" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV Road] 🏔️Western Sichuan Ep.4 | Cuopugou &amp; Litang | KUN’s Cloud</figcaption></figure>
+        </div>
       </div>
       <div class="card">
         <div class="social-group-title">Yangyang</div>
-        <details class="ka-vid" data-yt="raffG4p7pqE"><summary>[WayV Road] KUN’s Cloud | 🚗Yangyang Ep.1</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="TCYIYYPWx2I"><summary>[WayV Road] KUN’s Cloud | 🚗Yangyang Ep.2</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="raffG4p7pqE"><iframe src="https://www.youtube.com/embed/raffG4p7pqE" title="[WayV Road] KUN’s Cloud | 🚗Yangyang Ep.1" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV Road] KUN’s Cloud | 🚗Yangyang Ep.1</figcaption></figure>
+          <figure class="ka-vid" data-yt="TCYIYYPWx2I"><iframe src="https://www.youtube.com/embed/TCYIYYPWx2I" title="[WayV Road] KUN’s Cloud | 🚗Yangyang Ep.2" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV Road] KUN’s Cloud | 🚗Yangyang Ep.2</figcaption></figure>
+        </div>
       </div>
       <div class="card">
         <div class="social-group-title">Ocean</div>
-        <details class="ka-vid" data-yt="ZT43aFjJQj8"><summary>[WayV-log] KUN&#x27;s Cloud (Ocean ver.) | 🎣Fishing : Reservoir Ep.1</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="yG8mAno5nd4"><summary>[WayV-log] KUN&#x27;s Cloud (Ocean ver.) | 🎣 Mud Flat Exploration Ep.2</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="f_XGh3cPNds"><summary>[WayV-log] KUN&#x27;s Cloud (Ocean ver.) | 🎣 Sea Fishing Ep.3</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="ZT43aFjJQj8"><iframe src="https://www.youtube.com/embed/ZT43aFjJQj8" title="[WayV-log] KUN&#x27;s Cloud (Ocean ver.) | 🎣Fishing : Reservoir Ep.1" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] KUN&#x27;s Cloud (Ocean ver.) | 🎣Fishing : Reservoir Ep.1</figcaption></figure>
+          <figure class="ka-vid" data-yt="yG8mAno5nd4"><iframe src="https://www.youtube.com/embed/yG8mAno5nd4" title="[WayV-log] KUN&#x27;s Cloud (Ocean ver.) | 🎣 Mud Flat Exploration Ep.2" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] KUN&#x27;s Cloud (Ocean ver.) | 🎣 Mud Flat Exploration Ep.2</figcaption></figure>
+          <figure class="ka-vid" data-yt="f_XGh3cPNds"><iframe src="https://www.youtube.com/embed/f_XGh3cPNds" title="[WayV-log] KUN&#x27;s Cloud (Ocean ver.) | 🎣 Sea Fishing Ep.3" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] KUN&#x27;s Cloud (Ocean ver.) | 🎣 Sea Fishing Ep.3</figcaption></figure>
+        </div>
       </div>
       <div class="card">
         <div class="social-group-title">Sky</div>
-        <details class="ka-vid" data-yt="2C11aJgVWRg"><summary>[WayV-log] KUN&#x27;s Cloud | Being a Pilot✈</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="ZVuRe3SRT2E"><summary>[WayV-log] KUN’s Cloud | 🪂Flying into the Sky (Feat. Paragliding)</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="9ZbtbRckysA"><summary>[WayV-log] KUN’s Cloud | 🪂Sky diving Ep.1</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="gfMgqMs8g_U"><summary>[WayV-log] KUN&#x27;s Cloud | 🪂Sky diving Ep.2</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="2C11aJgVWRg"><iframe src="https://www.youtube.com/embed/2C11aJgVWRg" title="[WayV-log] KUN&#x27;s Cloud | Being a Pilot✈" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] KUN&#x27;s Cloud | Being a Pilot✈</figcaption></figure>
+          <figure class="ka-vid" data-yt="ZVuRe3SRT2E"><iframe src="https://www.youtube.com/embed/ZVuRe3SRT2E" title="[WayV-log] KUN’s Cloud | 🪂Flying into the Sky (Feat. Paragliding)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] KUN’s Cloud | 🪂Flying into the Sky (Feat. Paragliding)</figcaption></figure>
+          <figure class="ka-vid" data-yt="9ZbtbRckysA"><iframe src="https://www.youtube.com/embed/9ZbtbRckysA" title="[WayV-log] KUN’s Cloud | 🪂Sky diving Ep.1" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] KUN’s Cloud | 🪂Sky diving Ep.1</figcaption></figure>
+          <figure class="ka-vid" data-yt="gfMgqMs8g_U"><iframe src="https://www.youtube.com/embed/gfMgqMs8g_U" title="[WayV-log] KUN&#x27;s Cloud | 🪂Sky diving Ep.2" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] KUN&#x27;s Cloud | 🪂Sky diving Ep.2</figcaption></figure>
+        </div>
       </div>
       <div class="card">
         <div class="social-group-title">Drone</div>
-        <details class="ka-vid" data-yt="lzY6hatlNk8"><summary>[WayV-log] KUN&#x27;s Cloud | A New Hobby : Drone Unboxing📦</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="wrTB2Uc6tOY"><summary>[WayV-log] KUN&#x27;s Cloud | 🐻 Drone bag makeover</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="8Gzju7TOf3I"><summary>[WayV-log] KUN&#x27;s Cloud | Practice flying a drone✈</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="AgeNNSRi238"><summary>[WayV-log] KUN&#x27;s Cloud | 📹Drone Filming Day</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="lzY6hatlNk8"><iframe src="https://www.youtube.com/embed/lzY6hatlNk8" title="[WayV-log] KUN&#x27;s Cloud | A New Hobby : Drone Unboxing📦" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] KUN&#x27;s Cloud | A New Hobby : Drone Unboxing📦</figcaption></figure>
+          <figure class="ka-vid" data-yt="wrTB2Uc6tOY"><iframe src="https://www.youtube.com/embed/wrTB2Uc6tOY" title="[WayV-log] KUN&#x27;s Cloud | 🐻 Drone bag makeover" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] KUN&#x27;s Cloud | 🐻 Drone bag makeover</figcaption></figure>
+          <figure class="ka-vid" data-yt="8Gzju7TOf3I"><iframe src="https://www.youtube.com/embed/8Gzju7TOf3I" title="[WayV-log] KUN&#x27;s Cloud | Practice flying a drone✈" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] KUN&#x27;s Cloud | Practice flying a drone✈</figcaption></figure>
+          <figure class="ka-vid" data-yt="AgeNNSRi238"><iframe src="https://www.youtube.com/embed/AgeNNSRi238" title="[WayV-log] KUN&#x27;s Cloud | 📹Drone Filming Day" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] KUN&#x27;s Cloud | 📹Drone Filming Day</figcaption></figure>
+        </div>
       </div>
       <div class="card">
         <div class="social-group-title">Mexico</div>
-        <details class="ka-vid" data-yt="mB1j8KqIch8"><summary>One Quiet Day in Mexico 🇲🇽 | KUN’s Cloud</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids one">
+          <figure class="ka-vid" data-yt="mB1j8KqIch8"><iframe src="https://www.youtube.com/embed/mB1j8KqIch8" title="One Quiet Day in Mexico 🇲🇽 | KUN’s Cloud" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>One Quiet Day in Mexico 🇲🇽 | KUN’s Cloud</figcaption></figure>
+        </div>
       </div>
     </div>
         </div>
@@ -1803,25 +1852,33 @@
       <div class="card">
         <div class="social-group-title">Music</div>
         <p class="ka-note">This song shows KUN having grown up as a musician.</p>
-        <details class="ka-vid" data-yt="oIJiKvYDLrs"><summary>[Play V] 故人归</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="TVl4gopl39A"><summary>[Play V] KUN&#x27;s MIDI Studio</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="a_zBHJ6ubLk"><summary>[WayV-log] Music Time: KUN</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="oIJiKvYDLrs"><iframe src="https://www.youtube.com/embed/oIJiKvYDLrs" title="[Play V] 故人归" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[Play V] 故人归</figcaption></figure>
+          <figure class="ka-vid" data-yt="TVl4gopl39A"><iframe src="https://www.youtube.com/embed/TVl4gopl39A" title="[Play V] KUN&#x27;s MIDI Studio" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[Play V] KUN&#x27;s MIDI Studio</figcaption></figure>
+          <figure class="ka-vid" data-yt="a_zBHJ6ubLk"><iframe src="https://www.youtube.com/embed/a_zBHJ6ubLk" title="[WayV-log] Music Time: KUN" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[WayV-log] Music Time: KUN</figcaption></figure>
+        </div>
       </div>
       <div class="card">
         <div class="social-group-title">Be Alright</div>
         <p class="ka-note">KUN is involved in writing the lyrics for "Be Alright".</p>
-        <details class="ka-vid" data-yt="y3a5zcKwRTs"><summary>Be Alright 未来电台</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids one">
+          <figure class="ka-vid" data-yt="y3a5zcKwRTs"><iframe src="https://www.youtube.com/embed/y3a5zcKwRTs" title="Be Alright 未来电台" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Be Alright 未来电台</figcaption></figure>
+        </div>
       </div>
       <div class="card">
         <div class="social-group-title">Love is like a tide (爱如潮水)</div>
         <p class="ka-note">KUN's remake of "Love is like a tide" by Zhang Xinzhe, originally released in 1993. It was released as part of the project Remake of Youth.</p>
-        <details class="ka-vid" data-yt="49_Zf2yiVDw"><summary>KUN ‘爱如潮水’ Recording Behind the Scenes</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids one">
+          <figure class="ka-vid" data-yt="49_Zf2yiVDw"><iframe src="https://www.youtube.com/embed/49_Zf2yiVDw" title="KUN ‘爱如潮水’ Recording Behind the Scenes" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>KUN ‘爱如潮水’ Recording Behind the Scenes</figcaption></figure>
+        </div>
         <a class="link-item" href="https://music.apple.com/jp/album/youth-reset-plan-s9/1756735106" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">Apple Music — Youth reset plan S9</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">Rain Day</div>
         <p class="ka-note">"Rain Day" is created by KUN and was released as both an MV and a digital song.</p>
-        <details class="ka-vid" data-yt="kdIDOjZnKEk"><summary>Rain Day (Instrumental)</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids one">
+          <figure class="ka-vid" data-yt="kdIDOjZnKEk"><iframe src="https://www.youtube.com/embed/kdIDOjZnKEk" title="Rain Day (Instrumental)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Rain Day (Instrumental)</figcaption></figure>
+        </div>
       </div>
       <div class="card">
         <div class="social-group-title">First snow</div>
@@ -1831,30 +1888,36 @@
       <div class="card">
         <div class="social-group-title">Back To You / Sleepless</div>
         <p class="ka-note">"Back To You" and "Sleepless" are unit songs released with XIAOJUN as part of a vocal unit.</p>
-        <details class="ka-vid" data-yt="DYbWPPJbiKs"><summary>WayV-KUN&amp;XIAOJUN &#x27;这时烟火 (Back To You)&#x27; MV</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="oGBQaOLAR0E"><summary>WayV-KUN&amp;XIAOJUN &#x27;Back To You (English Ver.)&#x27; MV</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="mVV94CF1cCM"><summary>WayV-KUN&amp;XIAOJUN ‘夜未眠 (Sleepless)’ Live Clip</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="O1Aub1BsIYA"><summary>ZHOUMI &#x27;在你身旁 (I&#x27;ll be there) (With KUN, XIAOJUN of WayV)&#x27; Recording Making Film</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="DYbWPPJbiKs"><iframe src="https://www.youtube.com/embed/DYbWPPJbiKs" title="WayV-KUN&amp;XIAOJUN &#x27;这时烟火 (Back To You)&#x27; MV" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>WayV-KUN&amp;XIAOJUN &#x27;这时烟火 (Back To You)&#x27; MV</figcaption></figure>
+          <figure class="ka-vid" data-yt="oGBQaOLAR0E"><iframe src="https://www.youtube.com/embed/oGBQaOLAR0E" title="WayV-KUN&amp;XIAOJUN &#x27;Back To You (English Ver.)&#x27; MV" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>WayV-KUN&amp;XIAOJUN &#x27;Back To You (English Ver.)&#x27; MV</figcaption></figure>
+          <figure class="ka-vid" data-yt="mVV94CF1cCM"><iframe src="https://www.youtube.com/embed/mVV94CF1cCM" title="WayV-KUN&amp;XIAOJUN ‘夜未眠 (Sleepless)’ Live Clip" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>WayV-KUN&amp;XIAOJUN ‘夜未眠 (Sleepless)’ Live Clip</figcaption></figure>
+          <figure class="ka-vid" data-yt="O1Aub1BsIYA"><iframe src="https://www.youtube.com/embed/O1Aub1BsIYA" title="ZHOUMI &#x27;在你身旁 (I&#x27;ll be there) (With KUN, XIAOJUN of WayV)&#x27; Recording Making Film" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>ZHOUMI &#x27;在你身旁 (I&#x27;ll be there) (With KUN, XIAOJUN of WayV)&#x27; Recording Making Film</figcaption></figure>
+        </div>
       </div>
       <div class="card">
         <div class="social-group-title">Cover</div>
         <p class="ka-note">Arranged by KUN</p>
-        <details class="ka-vid" data-yt="T1DhaFkT57k"><summary>[Play V] Sam Smith - How Do You Sleep? (Cover by. KUN)</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="at8Eo6ds0TU"><summary>Cover | KUN, TEN, XIAOJUN - โต๊ะริม (Melt) (NONT TANONT)</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="E_AYlWKqiic"><summary>Cover｜KUN, CHENLE - free love (HONNE)</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="IvH8r3WQRX0"><summary>[4K] WayV KUN&amp;XIAOJUN의 “Beautiful (by Crush)” Band LIVE Cover.│📢뷰티풀 염불단 다 모여잇 [it’s KPOP LIVE 잇츠라이브]</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="SBIoc-0nqdg"><summary>[Rainbow V] KUN X XIAOJUN Live : 紅豆/Red Bean (方大同/Khalil Fong)</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="inMpySTet4Q"><summary>쿤X샤오쥔(WayV) - 월량대표아적심 (영화 첨밀밀 OST) [더 시즌즈-이영지의 레인보우] | KBS 241213 방송</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="T1DhaFkT57k"><iframe src="https://www.youtube.com/embed/T1DhaFkT57k" title="[Play V] Sam Smith - How Do You Sleep? (Cover by. KUN)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[Play V] Sam Smith - How Do You Sleep? (Cover by. KUN)</figcaption></figure>
+          <figure class="ka-vid" data-yt="at8Eo6ds0TU"><iframe src="https://www.youtube.com/embed/at8Eo6ds0TU" title="Cover | KUN, TEN, XIAOJUN - โต๊ะริม (Melt) (NONT TANONT)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Cover | KUN, TEN, XIAOJUN - โต๊ะริม (Melt) (NONT TANONT)</figcaption></figure>
+          <figure class="ka-vid" data-yt="E_AYlWKqiic"><iframe src="https://www.youtube.com/embed/E_AYlWKqiic" title="Cover｜KUN, CHENLE - free love (HONNE)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Cover｜KUN, CHENLE - free love (HONNE)</figcaption></figure>
+          <figure class="ka-vid" data-yt="IvH8r3WQRX0"><iframe src="https://www.youtube.com/embed/IvH8r3WQRX0" title="[4K] WayV KUN&amp;XIAOJUN의 “Beautiful (by Crush)” Band LIVE Cover.│📢뷰티풀 염불단 다 모여잇 [it’s KPOP LIVE 잇츠라이브]" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[4K] WayV KUN&amp;XIAOJUN의 “Beautiful (by Crush)” Band LIVE Cover.│📢뷰티풀 염불단 다 모여잇 [it’s KPOP LIVE 잇츠라이브]</figcaption></figure>
+          <figure class="ka-vid" data-yt="SBIoc-0nqdg"><iframe src="https://www.youtube.com/embed/SBIoc-0nqdg" title="[Rainbow V] KUN X XIAOJUN Live : 紅豆/Red Bean (方大同/Khalil Fong)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[Rainbow V] KUN X XIAOJUN Live : 紅豆/Red Bean (方大同/Khalil Fong)</figcaption></figure>
+          <figure class="ka-vid" data-yt="inMpySTet4Q"><iframe src="https://www.youtube.com/embed/inMpySTet4Q" title="쿤X샤오쥔(WayV) - 월량대표아적심 (영화 첨밀밀 OST) [더 시즌즈-이영지의 레인보우] | KBS 241213 방송" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>쿤X샤오쥔(WayV) - 월량대표아적심 (영화 첨밀밀 OST) [더 시즌즈-이영지의 레인보우] | KBS 241213 방송</figcaption></figure>
+        </div>
       </div>
       <div class="card">
         <div class="social-group-title">KUN&#x27;s studio</div>
         <p class="ka-note">Arranged by KUN. Other works can be listened to on SoundCloud.</p>
-        <details class="ka-vid" data-yt="QJM5xBt-7cE"><summary>[Play V] WayV - Action Figure (KUN Remix Ver.)</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="9V17teTTudI"><summary>[Play V] TIME &amp; THE VISION : REBIRTH</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="VKm6drFwchs"><summary>[NCT LAB] WayV 威神V &#x27;Phantom (KUN Remix)&#x27; MV</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="zU-BeJcrrbk"><summary>[Play V] HENDERY - WuKong</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="9-v5UkiOcLQ"><summary>[Play V] LEONIDAS</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="Zhfp60Vy-Tg"><summary>[Play V] WayV - Dream Launch (Special A Cappella Cover)</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="QJM5xBt-7cE"><iframe src="https://www.youtube.com/embed/QJM5xBt-7cE" title="[Play V] WayV - Action Figure (KUN Remix Ver.)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[Play V] WayV - Action Figure (KUN Remix Ver.)</figcaption></figure>
+          <figure class="ka-vid" data-yt="9V17teTTudI"><iframe src="https://www.youtube.com/embed/9V17teTTudI" title="[Play V] TIME &amp; THE VISION : REBIRTH" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[Play V] TIME &amp; THE VISION : REBIRTH</figcaption></figure>
+          <figure class="ka-vid" data-yt="VKm6drFwchs"><iframe src="https://www.youtube.com/embed/VKm6drFwchs" title="[NCT LAB] WayV 威神V &#x27;Phantom (KUN Remix)&#x27; MV" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[NCT LAB] WayV 威神V &#x27;Phantom (KUN Remix)&#x27; MV</figcaption></figure>
+          <figure class="ka-vid" data-yt="zU-BeJcrrbk"><iframe src="https://www.youtube.com/embed/zU-BeJcrrbk" title="[Play V] HENDERY - WuKong" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[Play V] HENDERY - WuKong</figcaption></figure>
+          <figure class="ka-vid" data-yt="9-v5UkiOcLQ"><iframe src="https://www.youtube.com/embed/9-v5UkiOcLQ" title="[Play V] LEONIDAS" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[Play V] LEONIDAS</figcaption></figure>
+          <figure class="ka-vid" data-yt="Zhfp60Vy-Tg"><iframe src="https://www.youtube.com/embed/Zhfp60Vy-Tg" title="[Play V] WayV - Dream Launch (Special A Cappella Cover)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[Play V] WayV - Dream Launch (Special A Cappella Cover)</figcaption></figure>
+        </div>
         <a class="link-item" href="https://on.soundcloud.com/BWtJVgqDh4BAkjL86" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">SoundCloud</div></div><span class="link-arrow">→</span></a>
       </div>
     </div>
@@ -1875,26 +1938,34 @@
       </div>
       <div class="card">
         <div class="social-group-title">NYLON JAPAN</div>
-        <details class="ka-vid" data-yt="nwTG_3_Jp-U"><summary>WayVとFENDI 舞い踊る自由への跳躍</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids one">
+          <figure class="ka-vid" data-yt="nwTG_3_Jp-U"><iframe src="https://www.youtube.com/embed/nwTG_3_Jp-U" title="WayVとFENDI 舞い踊る自由への跳躍" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>WayVとFENDI 舞い踊る自由への跳躍</figcaption></figure>
+        </div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/nylon-japan" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">ARENA KOREA</div>
-        <details class="ka-vid" data-yt="RGHQUthh_zY"><summary>[ENG] WayV의 냉정과 열정 사이 &quot;우리 멤버를 소개합니다&quot; | ARENA HOMME+</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="H09oN7xaRbQ"><summary>We looked good today💚🖤 | ARENA HOMME+ Photoshoot Behind</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="RGHQUthh_zY"><iframe src="https://www.youtube.com/embed/RGHQUthh_zY" title="[ENG] WayV의 냉정과 열정 사이 &quot;우리 멤버를 소개합니다&quot; | ARENA HOMME+" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>[ENG] WayV의 냉정과 열정 사이 &quot;우리 멤버를 소개합니다&quot; | ARENA HOMME+</figcaption></figure>
+          <figure class="ka-vid" data-yt="H09oN7xaRbQ"><iframe src="https://www.youtube.com/embed/H09oN7xaRbQ" title="We looked good today💚🖤 | ARENA HOMME+ Photoshoot Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>We looked good today💚🖤 | ARENA HOMME+ Photoshoot Behind</figcaption></figure>
+        </div>
         <a class="link-item" href="https://www.arenakorea.com/arena/article/55576" target="_blank" rel="noopener"><div class="link-text"><div class="link-title">WayV’s Horizon</div></div><span class="link-arrow">→</span></a>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/arena-korea" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">Praew</div>
-        <details class="ka-vid" data-yt="GnWioL4cBHM"><summary>WayV เบื้องหลังแฟชั่นเซ็ตสุดเอ็กคลูซีฟ</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="h4EQjcLKdac"><summary>จัดเต็มความพิเศษ! นิตยสารแพรว ครบรอบ 43 ปี กับแฟชั่นปกสุดพิเศษจาก WayV</summary><div class="ka-frame"></div></details>
-        <details class="ka-vid" data-yt="eQo5tzXIjOs"><summary>Trendy and Modern😎 | Praew Magazine Photoshoot Behind</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids">
+          <figure class="ka-vid" data-yt="GnWioL4cBHM"><iframe src="https://www.youtube.com/embed/GnWioL4cBHM" title="WayV เบื้องหลังแฟชั่นเซ็ตสุดเอ็กคลูซีฟ" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>WayV เบื้องหลังแฟชั่นเซ็ตสุดเอ็กคลูซีฟ</figcaption></figure>
+          <figure class="ka-vid" data-yt="h4EQjcLKdac"><iframe src="https://www.youtube.com/embed/h4EQjcLKdac" title="จัดเต็มความพิเศษ! นิตยสารแพรว ครบรอบ 43 ปี กับแฟชั่นปกสุดพิเศษจาก WayV" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>จัดเต็มความพิเศษ! นิตยสารแพรว ครบรอบ 43 ปี กับแฟชั่นปกสุดพิเศษจาก WayV</figcaption></figure>
+          <figure class="ka-vid" data-yt="eQo5tzXIjOs"><iframe src="https://www.youtube.com/embed/eQo5tzXIjOs" title="Trendy and Modern😎 | Praew Magazine Photoshoot Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>Trendy and Modern😎 | Praew Magazine Photoshoot Behind</figcaption></figure>
+        </div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/praew" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
         <div class="social-group-title">Harper’s BAZAAR MEN</div>
-        <details class="ka-vid" data-yt="f6hAGmGj2j0"><summary>😉Let’s keep this one! | BAZAAR MEN Photoshoot Behind</summary><div class="ka-frame"></div></details>
+        <div class="ka-vids one">
+          <figure class="ka-vid" data-yt="f6hAGmGj2j0"><iframe src="https://www.youtube.com/embed/f6hAGmGj2j0" title="😉Let’s keep this one! | BAZAAR MEN Photoshoot Behind" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>😉Let’s keep this one! | BAZAAR MEN Photoshoot Behind</figcaption></figure>
+        </div>
         <a class="link-item" href="https://sites.google.com/view/kunsmiracle/about-kun/magazine/harpers-bazaar-men" target="_blank" rel="noopener"><div class="link-text"><div class="link-title" data-i18n="kaPhotos">Photos</div></div><span class="link-arrow">→</span></a>
       </div>
       <div class="card">
@@ -3089,26 +3160,19 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
 })();
 </script>
 <script>
-// ===== KUN's Miracle archive: load each video only when opened =====
-document.querySelectorAll('.ka-vid').forEach(function(d){
-  d.addEventListener('toggle', function(){
-    var box = d.querySelector('.ka-frame');
-    if (!d.open) { box.innerHTML = ''; return; }
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube.com/embed/' + d.dataset.yt;
-    f.title = d.querySelector('summary').textContent;
-    f.allow = 'encrypted-media; picture-in-picture; fullscreen';
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.allowFullscreen = true;
-    box.appendChild(f);
+// ===== KUN's Miracle archive: a video that was started stops when moving to another page =====
+(function(){
+  var played=[];
+  window.addEventListener('blur', function(){
+    setTimeout(function(){
+      var f=document.activeElement;
+      if(f && f.matches && f.matches('.ka-vid iframe') && played.indexOf(f)<0) played.push(f);
+    },0);
   });
-});
-// Stop playback when moving to another page
-document.querySelectorAll('.nav-link, .nav-sub-link, .menu-home-btn').forEach(function(b){
-  b.addEventListener('click', function(){
-    document.querySelectorAll('.ka-vid[open]').forEach(function(d){ d.open = false; });
+  document.querySelectorAll('.nav-link, .nav-sub-link, .menu-home-btn').forEach(function(b){
+    b.addEventListener('click', function(){ played.forEach(function(f){ f.replaceWith(f.cloneNode()); }); played=[]; });
   });
-});
+})();
 </script>
 <script>
 // ===== Site directory, back links and in-page shortcuts =====
@@ -3172,8 +3236,8 @@ document.querySelectorAll('.nav-link, .nav-sub-link, .menu-home-btn').forEach(fu
   var songBack=document.createElement('button'); songBack.type='button'; songBack.className='ka-back ka-song-back'; songBack.innerHTML='← <span data-i18n="menuHome"></span>';
   songBack.addEventListener('click',function(){ document.getElementById('menuHomeBtn').click(); }); document.body.appendChild(songBack);
   // sunset on the home page, black once a bubble opens a page or a song
-  document.querySelectorAll('.nav-link,.nav-sub-link').forEach(function(b){ b.addEventListener('click',function(){ document.body.classList.remove('ka-sun'); }); });
-  document.getElementById('menuHomeBtn').addEventListener('click',function(){ document.body.classList.add('ka-sun'); });
+  document.querySelectorAll('.nav-link,.nav-sub-link').forEach(function(b){ b.addEventListener('click',function(){ document.body.classList.remove('ka-sun'); document.body.classList.remove('ka-blue'); if(/^kun-(cloud|profile)$/.test(b.dataset.section)){ void document.body.offsetWidth; document.body.classList.add('ka-blue'); } }); });
+  document.getElementById('menuHomeBtn').addEventListener('click',function(){ document.body.classList.add('ka-sun'); document.body.classList.remove('ka-blue'); });
   document.getElementById('menuHomeBtn').addEventListener('click',function(){ document.querySelectorAll('.ka-field').forEach(function(f){ show(f,'main'); }); });
   document.querySelectorAll('.nav-link').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(top,0); }); });
   document.querySelectorAll('.content-panel').forEach(function(p){
