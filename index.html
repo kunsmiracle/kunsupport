@@ -1275,12 +1275,50 @@
   html:is([data-sky=night],[data-sky=bday]) .ka-home-stars{display:block;} html[data-sky=bday] .ka-home-stars{opacity:.6;-webkit-mask-image:linear-gradient(#000,transparent 55%);mask-image:linear-gradient(#000,transparent 55%);}
 
   /* ===== KUN's birthday: countdown in the last 30 days, fireworks on the day ===== */
-  .ka-count{display:none;position:absolute;left:24px;right:104px;top:14px;z-index:5;margin:0;color:var(--ink);font:italic 600 21px/1.25 'Cormorant Garamond',serif;font-variant-numeric:lining-nums tabular-nums;text-wrap:balance;}
+  html{--tone:104,38,16;}
+  .ka-count{display:none;position:absolute;left:16px;top:6px;z-index:5;}
   body.ka-sun .ka-count:not(:empty){display:block;} .ka-wait .ka-count{visibility:hidden;}
-  .ka-count b{font-size:1.5em;font-weight:600;line-height:1;}
-  html[data-sky=bday] .ka-count{font-size:clamp(32px,9.4vw,46px);line-height:1;text-shadow:0 0 22px rgba(255,150,50,.85),0 0 4px rgba(120,40,10,.8);animation:kaGlow 3.6s ease-in-out infinite alternate;}
+  .ka-count-b{display:block;padding:4px 8px 6px;border:0;background:none;color:var(--ink);font:italic 600 18px/1.1 'Cormorant Garamond',serif;text-align:left;cursor:pointer;}
+  .ka-count-b:focus-visible{outline:2px solid var(--ink);border-radius:8px;}
+  .ka-count-t{display:block;margin:0 0 5px 1px;}
+  html.ka-counting body.ka-sun .ka-home-bubs{padding:46px 0 2px;}
+  /* split-flap tiles */
+  .ka-flaps{display:flex;gap:.28em;font:600 24px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums tabular-nums;color:#fff;}
+  .ka-fu{display:flex;align-items:flex-end;gap:.07em;} .ka-fu em{margin:0 0 .1em .1em;color:var(--ink);font-size:.62em;}
+  .ka-fl{position:relative;width:.78em;height:1.2em;perspective:5em;border-radius:.16em;box-shadow:0 .08em .3em rgba(var(--tone),.4);}
+  .ka-fl i{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:rgb(var(--tone));font-style:normal;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+  .ka-fl i b{position:absolute;left:0;right:0;height:200%;display:flex;align-items:center;justify-content:center;font-weight:600;line-height:1;}
+  .ka-fl .t,.ka-fl .lt{top:0;border-radius:.16em .16em 0 0;background:linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,.12)),rgb(var(--tone));} .ka-fl .t b,.ka-fl .lt b{top:0;}
+  .ka-fl .b,.ka-fl .lb{bottom:0;border-radius:0 0 .16em .16em;background:linear-gradient(rgba(255,255,255,.02),rgba(255,255,255,.1)),rgb(var(--tone));} .ka-fl .b b,.ka-fl .lb b{bottom:0;}
+  .ka-fl::after{content:"";position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:rgba(0,0,0,.45);z-index:3;}
+  .ka-fl .lt,.ka-fl .lb{visibility:hidden;z-index:2;} .ka-fl .lt{transform-origin:bottom;} .ka-fl .lb{transform-origin:top;transform:rotateX(90deg);}
+  .ka-fl.go .lt{visibility:visible;animation:kaFlapA .24s ease-in both;} .ka-fl.go .lb{visibility:visible;animation:kaFlapB .26s .24s ease-out both;}
+  @keyframes kaFlapA{to{transform:rotateX(-90deg);}} @keyframes kaFlapB{from{transform:rotateX(90deg);}to{transform:none;}}
+  .ka-count-b.last .ka-fu.d{display:none;} .ka-count-b.last .ka-flaps{font-size:31px;}
+  /* the little plane has flown this much of the last 30 days */
+  .ka-route{display:block;position:relative;height:14px;margin:4px 0 0;} .ka-route::before{content:"";position:absolute;left:0;right:0;top:6px;border-top:2px dotted var(--ink);opacity:.45;} .ka-route::after{content:"";position:absolute;left:0;width:calc(var(--p)*100%);top:6px;border-top:2px solid var(--ink);}
+  .ka-route i{position:absolute;z-index:1;left:calc(var(--p)*(100% - 16px));top:-2px;width:18px;height:18px;} .ka-route svg{display:block;width:100%;rotate:90deg;fill:var(--ink);}
+  .ka-count-b .hd{display:block;color:var(--ink);font-size:clamp(32px,9.4vw,46px);line-height:1;white-space:nowrap;text-shadow:0 0 22px rgba(255,150,50,.85),0 0 4px rgba(120,40,10,.8);animation:kaGlow 3.6s ease-in-out infinite alternate;}
   @keyframes kaGlow{to{text-shadow:0 0 38px rgba(255,176,80,1),0 0 6px rgba(120,40,10,.8);}}
-  @media (min-width:761px){ .ka-count{left:0;right:0;top:12px;text-align:center;font-size:25px;} }
+  @media (min-width:761px){ .ka-count{left:50%;transform:translateX(-50%);top:8px;} .ka-count-b{font-size:21px;text-align:center;} .ka-flaps{font-size:30px;} }
+  @media (min-width:761px){ html.ka-counting body.ka-sun .ka-home-bubs{padding:88px 0 0;} html.ka-counting .ka-home-bubs .ka-field{width:min(90vw,calc((100vh - 130px)/1.78));} }
+  @media (min-width:761px) and (min-aspect-ratio:1/1){ html.ka-counting .ka-home-bubs .ka-field{width:min(92vw,1180px,calc((100vh - 130px)*2));} }
+
+  /* boarding pass */
+  .ka-pass{width:min(92vw,400px);max-width:none;max-height:96vh;margin:auto;padding:0;border:0;background:none;color:#3a1c12;overflow:visible;--ink:#6b2414;--tone:104,38,16;}
+  .ka-pass::backdrop{background:rgba(20,14,26,.55);}
+  .ka-pass[open] .ka-pass-in{animation:kaPassIn .6s cubic-bezier(.2,.9,.3,1.1);} @keyframes kaPassIn{from{transform:translateY(60vh) rotate(-9deg);opacity:0;}}
+  .ka-pass-in{border-radius:16px;background:radial-gradient(circle at 0 var(--cut),transparent 10px,#fffaf0 10.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% var(--cut),transparent 10px,#fffaf0 10.5px) right/51% 100% no-repeat;--cut:calc(100% - 155px);filter:drop-shadow(0 18px 34px rgba(20,8,4,.4));font-family:inherit;}
+  .ka-pass-top{display:flex;align-items:center;gap:9px;padding:13px 18px;border-radius:16px 16px 0 0;background:#d9600f;color:#fff;font:italic 600 clamp(17px,5.4vw,21px)/1 'Cormorant Garamond',serif;white-space:nowrap;} .ka-pass-top svg{width:22px;fill:#fff;rotate:45deg;} .ka-pass-top small{margin-left:auto;font-size:.78em;}
+  .ka-pass-way{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 6px;} .ka-pass-way b{display:block;font:600 46px/1 'Cormorant Garamond',serif;color:#6b2414;} .ka-pass-way span{font-size:13px;color:#7b5a4b;} .ka-pass-way > div:last-child{text-align:right;}
+  .ka-pass-way .ln{flex:1;position:relative;margin:0 16px 16px;border-top:2px dotted #d9a27a;} .ka-pass-way .ln svg{position:absolute;left:50%;top:-15px;width:28px;margin-left:-14px;rotate:90deg;fill:#d9600f;background:none;animation:kaPassFly 3.4s ease-in-out infinite alternate;} @keyframes kaPassFly{from{left:12%;}to{left:88%;}}
+  .ka-pass dl{display:grid;grid-template-columns:1.5fr 1fr;gap:12px 16px;margin:0;padding:12px 20px 20px;} .ka-pass dt{font-size:12px;color:#7b5a4b;} .ka-pass dd{margin:2px 0 0;font:600 21px/1.1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;}
+  .ka-pass-cut{position:relative;height:0;margin:0 18px;border-top:2px dashed #e0c3a6;}
+  .ka-pass-go{height:116px;box-sizing:border-box;padding:15px 20px 0;} .ka-pass-go p{margin:0 0 9px;font:italic 600 19px/1.15 'Cormorant Garamond',serif;color:#6b2414;} .ka-pass-go .ka-flaps{font-size:clamp(25px,8.1vw,36px);}
+  .ka-pass.now .ka-flaps{display:none;} .ka-pass.now .ka-pass-go p{padding-top:8px;font-size:29px;white-space:pre-line;}
+  @media (max-width:350px){ .ka-count .ka-flaps{font-size:21px;} }
+  .ka-pass-bar{height:38px;margin:0 20px;border-bottom:20px solid transparent;background:repeating-linear-gradient(90deg,#3a1c12 0 2px,transparent 2px 5px,#3a1c12 5px 6px,transparent 6px 10px,#3a1c12 10px 13px,transparent 13px 15px,#3a1c12 15px 16px,transparent 16px 19px);background-clip:padding-box;}
+  .ka-pass-x{display:block;margin:14px auto 0;min-height:44px;padding:0 26px;border:1px solid rgba(255,255,255,.75);border-radius:22px;background:rgba(20,14,26,.45);color:#fff;font:italic 600 19px 'Cormorant Garamond',serif;cursor:pointer;}
   .ka-fire{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
 
   /* ===== Capricorn, KUN's constellation, in the Magazine and Social media night sky ===== */
@@ -1322,7 +1360,29 @@
   body:not(.ka-blue) .ka-drone *{animation:none;}
   .ka-map p{margin:10px 0 0;font-size:13.5px;line-height:1.6;}
   .card.ka-here{animation:kaHere 1.8s ease-out;} @keyframes kaHere{0%,45%{box-shadow:0 0 0 3px #e8751a;}100%{box-shadow:0 0 0 3px transparent;}}
-  @media (prefers-reduced-motion:reduce){ .ka-count,.ka-drone svg,.ka-drone .rot,.ka-cardback.go,.ka-vid.ka-turned iframe,.card.ka-here{animation:none !important;} .ka-drone{transition:none;} body.ka-night .ka-capri path{animation:none;stroke-dashoffset:0;} }
+  @media (prefers-reduced-motion:reduce){ .ka-count .hd,.ka-pass-in,.ka-pass-way .ln svg,.ka-drone svg,.ka-drone .rot,.ka-cardback.go,.ka-vid.ka-turned iframe,.card.ka-here{animation:none !important;} .ka-drone{transition:none;} body.ka-night .ka-capri path{animation:none;stroke-dashoffset:0;} }
+  /* ===== Language button: a small cloud ===== */
+  .lang-switcher{top:4px;right:6px;--c1:#fff;--c2:#dfeaf5;--ct:#1c4a78;--cs:rgba(20,52,92,.32);}
+  html[data-sky=dawn] body.ka-sun .lang-switcher{--c2:#f6d9dc;--ct:#6a2f58;--cs:rgba(96,44,80,.3);}
+  html[data-sky=dusk] body.ka-sun .lang-switcher{--c1:#fffaf0;--c2:#ffdcae;--ct:#8a3410;--cs:rgba(120,48,12,.34);}
+  html[data-sky=bday] body.ka-sun .lang-switcher{--c1:#fff3dc;--c2:#f3b06a;--ct:#6b2414;--cs:rgba(10,6,20,.5);}
+  html[data-sky=night] body.ka-sun .lang-switcher,body.ka-night .lang-switcher{--c1:#eef4fb;--c2:#9fb6cd;--ct:#14304f;--cs:rgba(0,8,20,.55);}
+  body:not(.ka-sun):not(.ka-blue):not(.ka-night) .lang-switcher{--c1:#f7efe0;--c2:#cdb992;--ct:#3c2a14;--cs:rgba(0,0,0,.6);}
+  .lang-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;width:86px;height:56px;padding:13px 0 0;border:0;border-radius:28px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--ct);font:italic 600 20px/1 'Cormorant Garamond',serif;letter-spacing:.02em;animation:kaCloudBob 5.5s ease-in-out infinite alternate;}
+  .lang-btn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 6px var(--cs));transition:transform .35s cubic-bezier(.2,.9,.3,1.4);}
+  .lang-btn stop:first-child{stop-color:var(--c1);} .lang-btn stop:last-child{stop-color:var(--c2);}
+  .lang-btn span{position:relative;} .lang-btn span:last-child{width:7px;height:7px;margin-top:-5px;border:solid currentColor;border-width:0 1.8px 1.8px 0;rotate:45deg;font-size:0;transition:rotate .25s,margin .25s;}
+  .lang-switcher.open .lang-btn span:last-child{rotate:225deg;margin-top:3px;}
+  .lang-btn:hover svg,.lang-switcher.open .lang-btn svg{transform:scale(1.07);} .lang-btn:active svg{transform:scale(.95);}
+  .lang-btn:focus-visible{outline:2px solid var(--ct);outline-offset:-2px;}
+  @keyframes kaCloudBob{to{transform:translate(-3px,3px);}}
+  .lang-dropdown{top:calc(100% + 16px);right:6px;width:186px;padding:8px;overflow:visible;border:0;border-radius:26px;background:linear-gradient(var(--c1) 55%,var(--c2));box-shadow:0 14px 34px var(--cs);transform-origin:80% -10%;}
+  .lang-dropdown::before{content:"";position:absolute;z-index:-1;left:20px;top:-13px;width:40px;height:40px;border-radius:50%;background:var(--c1);box-shadow:34px -9px 0 7px var(--c1),76px -4px 0 3px var(--c1),106px 4px 0 -2px var(--c1);}
+  .lang-switcher.open .lang-dropdown{animation:kaPuff .34s cubic-bezier(.2,.9,.3,1.25);} @keyframes kaPuff{from{transform:scale(.3);opacity:0;}}
+  .lang-option{position:relative;min-height:42px;box-sizing:border-box;padding:0 16px 0 34px;border:0;border-radius:21px;color:var(--ct);font:600 19px/1 'Cormorant Garamond',serif;}
+  .lang-option:hover{background:rgba(255,255,255,.75);} .lang-option.active{color:var(--ct);background:rgba(255,255,255,.6);}
+  .lang-option.active::before{content:"";position:absolute;left:15px;width:9px;height:9px;border-radius:50%;background:#e8751a;}
+  @media (prefers-reduced-motion:reduce){ .lang-btn,.lang-switcher.open .lang-dropdown{animation:none;} }
 </style>
 
 
@@ -1423,7 +1483,8 @@ kaSky();
 
   <!-- ===== Language Switcher ===== -->
   <div class="lang-switcher" id="langSwitcher">
-    <button class="lang-btn" id="langBtn">
+    <button class="lang-btn" id="langBtn" aria-label="Language">
+      <svg viewBox="0 0 86 56" aria-hidden="true"><defs><linearGradient id="kaCl" x1="0" y1="0" x2="0" y2="1"><stop offset=".35"/><stop offset="1"/></linearGradient></defs><path fill="url(#kaCl)" d="M20 50C10 50 3 44 3 35.500 3 27.500 9 22 16.500 21.500 16.500 13 24 7.500 32 9.500 37 1.500 51 1.500 55.500 11 65 8.500 73.500 15 73 24 79.500 25.500 83 30.500 83 36.500 83 44.500 76 50 67.500 50Z"/><path fill="none" stroke="var(--c2)" stroke-width="1.6" stroke-linecap="round" opacity=".8" d="M25 17.500C28 14.500 32 14 35.500 15.500M61 18.500C64.500 18.500 67.500 20.500 68.500 24"/></svg>
       <span id="langLabel">EN</span>
       <span>▾</span>
     </button>
@@ -2689,7 +2750,7 @@ kaSky();
 </div>
 
 <!-- ===== Bubble menu on the home page (phones, tablets) ===== -->
-<p class="ka-count"></p>
+<div class="ka-count"></div>
 <div class="ka-home-bubs"></div>
 
 <footer style="text-align:center; padding:24px 0 16px; color:#8d8593; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; border-top:1px solid #2a2430; margin-top:40px;">KUN FANBASE</footer>
@@ -3722,17 +3783,51 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
     for(var i=0,n=Math.min(w*h/800,1500);i<n;i++){ var m=Math.pow(rnd(),7); g.fillStyle='rgba('+['255,255,255','205,222,255','255,236,212'][rnd()*3|0]+','+(.3+rnd()*.5+m*.2).toFixed(2)+')'; g.beginPath(); g.arc(rnd()*w,Math.pow(rnd(),1.12)*h,.35+m*1.25,0,6.3); g.fill(); }
   }
 
-  // --- countdown (visitor's own clock)
-  var out=document.querySelector('.ka-count'), last='';
-  function count(){
-    var now=kaNow(), t='';
-    if(root.dataset.sky==='bday') t='Happy KUN Day';
-    else{
-      var left=new Date(now.getFullYear()+1,0,1)-now, d=Math.ceil(left/864e5);
-      if(left<=864e5){ var s=Math.max(0,Math.floor(left/1000)); t='<b>'+[s/3600|0,(s/60|0)%60,s%60].map(function(x){ return ('0'+x).slice(-2); }).join(':')+'</b> until KUN’s birthday'; }
-      else if(d<=30) t='<b>'+d+'</b> days until KUN’s birthday';
+  // --- countdown (visitor's own clock): a split-flap departure board, and a boarding pass behind it
+  var out=document.querySelector('.ka-count'), pass=null, boards=[], mode='';
+  var PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+  function board(host){
+    var el=document.createElement('span'), cells=[]; el.className='ka-flaps'; el.setAttribute('aria-hidden','true');
+    ['d','h','m','s'].forEach(function(u){
+      var g=document.createElement('span'); g.className='ka-fu '+u;
+      for(var i=0;i<2;i++){ var c=document.createElement('span'); c.className='ka-fl'; c.innerHTML='<i class="t"><b></b></i><i class="b"><b></b></i><i class="lt"><b></b></i><i class="lb"><b></b></i>'; g.appendChild(c); cells.push({el:c,n:c.querySelectorAll('b'),v:null}); }
+      g.insertAdjacentHTML('beforeend','<em>'+u+'</em>'); el.appendChild(g);
+    });
+    host.appendChild(el);
+    return function(str){ cells.forEach(function(c,i){
+      var v=str[i], n=c.n; if(c.v===v) return; var old=c.v; c.v=v; c.el.classList.remove('go');
+      n[0].textContent=n[3].textContent=v; n[1].textContent=n[2].textContent=old===null||calm?v:old; if(old===null||calm) return;
+      void c.el.offsetWidth; c.el.classList.add('go'); setTimeout(function(){ if(c.v===v) n[1].textContent=v; },520);
+    }); };
+  }
+  function openPass(){
+    if(!pass){
+      pass=document.createElement('dialog'); pass.className='ka-pass'; pass.setAttribute('aria-label','Boarding pass to KUN’s birthday');
+      pass.innerHTML='<div class="ka-pass-in"><div class="ka-pass-top">'+PLANE+'<span>KUN’s Airline</span><small>Boarding pass</small></div>'
+        +'<div class="ka-pass-way"><div><b>NOW</b><span>Today</span></div><div class="ln">'+PLANE+'</div><div><b>KUN</b><span>Birthday</span></div></div>'
+        +'<dl><div class="w"><dt>Passenger</dt><dd>WayZenNi</dd></div><div><dt>Flight</dt><dd>KUN 0101</dd></div><div class="w"><dt>Date</dt><dd class="dt"></dd></div><div><dt>Seat</dt><dd>01A</dd></div></dl>'
+        +'<div class="ka-pass-cut"></div><div class="ka-pass-go"><p></p></div><div class="ka-pass-bar" aria-hidden="true"></div></div><button type="button" class="ka-pass-x">Close</button>';
+      body.appendChild(pass); boards.push(board(pass.querySelector('.ka-pass-go')));
+      pass.addEventListener('click',function(e){ if(e.target===pass||e.target.closest('.ka-pass-x')) pass.close(); });
     }
-    if(t!==last){ out.innerHTML=t; last=t; }
+    count(); pass.showModal(); var q=pass.getBoundingClientRect(); if(!calm) setTimeout(function(){ dust(q.left+q.width/2,q.top+60,70,pass); },260);
+  }
+  function count(){
+    var now=kaNow(), day=root.dataset.sky==='bday', to=new Date(now.getFullYear()+(day&&now.getMonth()===0?0:1),0,1), left=Math.max(0,to-now), s=Math.floor(left/1000), d=s/86400|0;
+    var want=day?'day':left<=30*864e5?(d?'on':'last'):'';
+    if(want!==mode){
+      mode=want; out.textContent=''; boards=boards.slice(pass?-1:0,pass?undefined:0); root.classList.toggle('ka-counting',want==='on'||want==='last');
+      if(want){
+        var b=document.createElement('button'); b.type='button'; b.className='ka-count-b '+want; b.setAttribute('aria-label',day?'Happy KUN Day. Open the boarding pass':'Countdown to KUN’s birthday, 1 January. Open the boarding pass');
+        b.innerHTML=day?'<span class="hd">Happy KUN Day</span>':'<span class="ka-count-t">Flight to KUN’s birthday</span>'; out.appendChild(b);
+        if(!day){ boards.unshift(board(b)); b.insertAdjacentHTML('beforeend','<span class="ka-route" aria-hidden="true"><i>'+PLANE+'</i></span>'); }
+        b.addEventListener('click',openPass);
+      }
+    }
+    if(!want) return;
+    if(!day){ out.querySelector('.ka-route').style.setProperty('--p',(1-left/(30*864e5)).toFixed(4)); }
+    var str=[d,(s/3600|0)%24,(s/60|0)%60,s%60].map(function(x){ return ('0'+x).slice(-2); }).join(''); boards.forEach(function(f){ f(str); });
+    if(pass){ pass.classList.toggle('now',day); pass.querySelector('.ka-pass-go p').textContent=day?'Now boarding.\nHappy birthday, KUN!':'Boarding in'; pass.querySelector('.dt').textContent='01 JAN '+to.getFullYear(); }
   }
   function tick(){ var was=root.dataset.sky; kaSky(); if(was!==root.dataset.sky){ starKey=''; stars(); } count(); fire(); }
 
@@ -3774,10 +3869,10 @@ document.addEventListener('DOMContentLoaded', function(){ window.__applyView('ji
 
   // --- gold dust and playing cards when a bubble bursts
   var dc,dg,bits=[],dr=0,dp=0;
-  function dust(x,y,r){
+  function dust(x,y,r,host){
     if(calm) return;
     if(!dc){ dc=document.createElement('canvas'); dc.className='ka-dust'; dc.setAttribute('aria-hidden','true'); dg=dc.getContext('2d'); }
-    body.appendChild(dc); var k=dpr(),i,a,s; dc.width=innerWidth*k; dc.height=innerHeight*k;
+    (host||body).appendChild(dc); var k=dpr(),i,a,s; dc.width=innerWidth*k; dc.height=innerHeight*k;
     for(i=0;i<54;i++){ a=Math.random()*6.283; s=r*(1.1+Math.random()*2.6); bits.push({x:x+Math.cos(a)*r*.85,y:y+Math.sin(a)*r*.85,vx:Math.cos(a)*s,vy:Math.sin(a)*s-r*.7,z:1+Math.random()*2.3,l:.8+Math.random()*.8,t:0,c:['#ffe7a8','#f3c659','#ffd98a','#fff6dc'][i%4],w:Math.random()*6}); }
     for(i=0;i<4;i++){ a=-2.5+i*.62+Math.random()*.3; s=r*(2.6+Math.random()); bits.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-r*.8,card:'♠♥♣♦'[i],z:Math.max(17,r*.3),l:1.35,t:0,q:Math.random()*3,qv:7+Math.random()*5,rz:Math.random()*2-1,rv:Math.random()*5-2.5}); }
     if(!dr){ dp=0; dr=requestAnimationFrame(dstep); }
