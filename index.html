@@ -1193,7 +1193,7 @@
   /* the landing screen holds nothing but bubbles */
   body.ka-sun{min-height:100vh;min-height:100dvh;padding-bottom:0;display:flex;align-items:center;justify-content:center;overflow-x:clip;}
   body.ka-sun .hero,body.ka-sun .page-layout,body.ka-sun > .wrap,body.ka-sun > footer,body.ka-sun .ka-menu-btn,body.ka-sun .ka-song-back,body.ka-sun .sidebar-hamburger{display:none !important;}
-  .ka-home-bubs{display:none;} body.ka-sun .ka-home-bubs{display:block;width:100%;padding:24px 0;overflow:clip;} .ka-wait body.ka-sun .ka-home-bubs{display:none;}
+  .ka-home-bubs{display:none;} body.ka-sun .ka-home-bubs{display:block;width:100%;padding:24px 0;overflow-x:clip;overflow-y:visible;} .ka-wait body.ka-sun .ka-home-bubs{display:none;}
   .ka-song-back{display:none;position:absolute;left:24px;top:14px;z-index:5;margin:0;}
   @media (max-width:1023px){ body.home:not(.ka-sun) .ka-song-back{display:block;} }
 
@@ -1301,7 +1301,7 @@
   .ka-count-b .hd{display:block;color:var(--ink);font-size:clamp(32px,9.4vw,46px);line-height:1;white-space:nowrap;text-shadow:0 0 22px rgba(255,150,50,.85),0 0 4px rgba(120,40,10,.8);animation:kaGlow 3.6s ease-in-out infinite alternate;}
   @keyframes kaGlow{to{text-shadow:0 0 38px rgba(255,176,80,1),0 0 6px rgba(120,40,10,.8);}}
   @media (min-width:761px){ .ka-count{left:50%;transform:translateX(-50%);top:8px;} .ka-count-b{font-size:21px;text-align:center;} .ka-flaps{font-size:30px;} }
-  @media (min-width:761px){ html.ka-counting body.ka-sun .ka-home-bubs{padding:88px 0 0;} html.ka-counting .ka-home-bubs .ka-field{width:min(90vw,calc((100vh - 130px)/1.78));} }
+  @media (min-width:761px){ html.ka-counting body.ka-sun .ka-home-bubs{padding:88px 0 0;} html.ka-counting .ka-home-bubs .ka-field{width:min(90vw,calc((100vh - 200px)/1.78));} }
   @media (min-width:761px) and (min-aspect-ratio:1/1){ html.ka-counting .ka-home-bubs .ka-field{width:min(92vw,1180px,calc((100vh - 130px)*2));} }
 
   /* boarding pass */
